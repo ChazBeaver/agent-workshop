@@ -1,0 +1,9 @@
+{
+  "draft": "lite selects core [E1], which includes fzf [E2]. kubectl belongs to devops [E3]. That group is absent from the default profile [E1], so kubectl needs the add-on.",
+  "evidence": {
+    "E1": "packages/profiles.txt — lite = core. No profile lists devops.",
+    "E2": "packages/groups.txt — fzf is under [core].",
+    "E3": "packages/groups.txt — kubectl is under [devops]."
+  },
+  "notes": "Added the intermediate core group and cited the profile and group excerpts."
+}

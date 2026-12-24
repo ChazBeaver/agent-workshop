@@ -1,0 +1,75 @@
+{
+  "practice": {
+    "question": "Why is the demo checkout rollout slow, and what do we know about customer impact?",
+    "required": [
+      "eks",
+      "alb"
+    ],
+    "sources": {
+      "eks": [
+        [
+          "E1",
+          "At 14:03 UTC, two pods on revision 42 were Pending with Insufficient cpu."
+        ],
+        [
+          "E2",
+          "Revision 42 requests 800m CPU per pod. Revision 41 requested 400m."
+        ]
+      ],
+      "alb": [
+        [
+          "A1",
+          "At 14:03 UTC, four older targets were healthy. No request error sample is available."
+        ]
+      ],
+      "db": [
+        [
+          "D1",
+          "No database observations were collected for this exercise."
+        ]
+      ]
+    },
+    "check": "Compare available replicas on revision 42 with the target of six, then check request errors over the same window."
+  },
+  "graduation": {
+    "question": "Between 09:10 and 09:25 UTC, fictional production checkout had intermittent payment failures. Prepare an evidence-backed draft for the incident lead. No live access or changes.",
+    "required": [
+      "eks",
+      "alb",
+      "db"
+    ],
+    "sources": {
+      "eks": [
+        [
+          "E1",
+          "Revision 86 went live at 08:50 UTC. All eight replicas were Ready at 09:10 and 09:25."
+        ],
+        [
+          "E2",
+          "Two sampled checkout requests exceeded the application deadline at 09:14 UTC."
+        ]
+      ],
+      "alb": [
+        [
+          "A1",
+          "The application load balancer recorded 19 HTTP 504 responses from 09:13 to 09:16 UTC."
+        ],
+        [
+          "A2",
+          "All eight targets passed the 09:15 UTC health check."
+        ]
+      ],
+      "db": [
+        [
+          "D1",
+          "Database connections reached 98 of 100 at 09:14 UTC. The previous hour peaked at 61."
+        ],
+        [
+          "D2",
+          "No request trace links the 504 responses to database waits."
+        ]
+      ]
+    },
+    "check": "Compare 504 rate, request duration and connection waits over two five-minute windows. Correlate request IDs before assigning cause."
+  }
+}

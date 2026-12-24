@@ -1,0 +1,93 @@
+/* Offline setup, file inspector, workspace and skill exercise. */
+.b11{container-type:inline-size;overflow-wrap:anywhere}
+.b11 :is(.b11Rail,.b11Explorer,.b11Desk,.b11Choices,.b11Scope,.b11Foot,.b11Next)>*,
+.b11 :is(.b11Files,.b11Projects,.b11Outside) button>span,.b11 .snippet .row{min-width:0}
+.b11 :is(button,code){overflow-wrap:anywhere;max-width:100%;white-space:normal}
+.b11 .snippet :is(pre,code),.b11 .b11Output code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+.b11 .snippet .between{flex-wrap:wrap;gap:6px}
+.b11 .snippet pre{font-size:.864rem;line-height:1.58}
+.b11 .btn{padding-block:9px}
+.b11 .b11Note,.b11 .b11Files small{font-size:.88rem;line-height:1.52;color:var(--soft);margin-top:12px}
+.b11Choices,.b11Foot,.b11Next,.b11Result,.b11Shared{display:flex;gap:8px;align-items:center}
+.b11Choices,.b11Foot,.b11Next{flex-wrap:wrap;margin:15px 0 0}
+.b11Foot{justify-content:space-between;min-height:26px}
+.b11Foot small{font-weight:620}
+.b11 .b11Foot button{min-height:38px}
+.b11 [aria-pressed],.b11Rail>div{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 14px;min-height:44px;font-size:.92rem}
+.b11 [aria-pressed]:hover{border-color:var(--accent);background:var(--lite)}
+.b11 [aria-pressed=true],.b11Rail>[aria-current]{background:var(--wash);border-color:var(--accent);color:var(--accent)}
+.b11 [aria-pressed=true] small{color:inherit}
+.b11Result{padding:13px 15px;border-radius:10px;margin-top:13px;align-items:flex-start;font-size:.94rem}
+.b11Result svg{margin-top:3px}
+.b11Inset,.b11Question,.b11Next{padding:16px 18px;border-radius:11px;background:var(--lite);margin-top:14px}
+.b11Inset p{margin-top:5px}
+.b11Rail,.b11Desk{background-color:var(--lite);background-image:radial-gradient(var(--line) .9px,transparent .9px);background-size:14px 14px;border:1px solid var(--line);border-radius:13px;margin:14px 0;padding:18px}
+.b11Rail{display:flex;gap:8px;align-items:stretch}
+.b11Rail>div,.b11Rail>button{display:flex;flex:1;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:5px;line-height:1.4;padding:13px 8px}
+.b11Rail svg,.b11Arrow,.b11Files button svg,.b11Outside svg,.b11Next svg{color:var(--accent)}
+.b11Arrow{font-size:1.26rem;align-self:center;line-height:1}
+.b11Facts strong,.b11Output{font-family:var(--mono);font-size:.96rem}
+.b11Facts>div:nth-of-type(2){border-color:var(--accent);color:var(--accent)}
+.b11Explorer{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);border:1px solid var(--line);border-radius:14px}
+.b11Files{padding:18px 14px;border-radius:14px 0 0 14px;background:var(--rail);border-right:1px solid var(--line)}
+.b11Files>strong,.b11Files small{display:block;padding:0 7px}
+.b11Files>strong{margin-bottom:12px;font-family:var(--mono);font-weight:550}
+.b11Files button{position:relative;width:calc(100% - 15px);justify-content:flex-start;text-align:left;margin:0 0 7px 15px;gap:9px}
+.b11Files button:before,.b11Files button:after{content:"";position:absolute;left:-13px;border-left:1px solid var(--line);top:-9px;bottom:-8px}
+.b11Files button:after{top:50%;bottom:auto;width:12px;border-top:1px solid var(--line)}
+.b11Files button:last-of-type:before{bottom:50%}
+.b11Files code{display:block;margin-top:4px;font-size:.79rem;font-weight:400}
+.b11Preview{padding:23px}
+.b11Path{display:block;font-size:.88rem;color:var(--accent);margin:15px 0 9px}
+.b11Preview .snippet{margin:10px 0 0}
+.b11Question{font-weight:620;font-size:1.04rem;background:var(--wash);color:var(--accent)}
+.b11Shared{justify-content:center;padding:10px;background:var(--bg);border:1px solid var(--line);font-size:.91rem;border-radius:10px}
+.b11Projects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.b11Projects button{position:relative;flex-direction:column;gap:5px;margin-top:20px}
+.b11Projects button:before{content:"";position:absolute;height:20px;bottom:100%;left:50%;border-left:2px solid var(--accent)}
+.b11Projects span small,.b11Outside span small{display:block;margin-top:3px;font-size:.84rem}
+.b11Outside{margin-top:14px;padding-top:14px;border-top:1px dashed var(--soft)}
+.b11Outside button{width:100%;gap:12px}
+.b11Outside button span{display:flex;gap:10px;align-items:baseline;justify-content:center;flex-wrap:wrap}
+.b11Scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:17px 0}
+.b11Scope>div{border-left:3px solid var(--accent);padding-left:12px}
+.b11Scope code{display:block;color:var(--accent);font-size:.84rem;margin:6px 0}
+.b11Scope p{font-size:.92rem}
+.b11Output{padding:15px 17px;background:var(--code);color:#f1f3fe;border-radius:9px;margin:14px 0;font-size:.875rem}
+.b11Next p{flex:1 1 310px}
+.b11Next{gap:12px}
+.b11 summary:focus-visible{outline:3px solid #9180ff;outline-offset:4px}
+@container (max-width:730px){
+ .b11Explorer,.b11Scope{grid-template-columns:minmax(0,1fr)}
+ .b11Files{border:0;border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
+ .b11Files button{padding:8px 11px}
+ .b11Preview{padding:17px}
+ .b11Projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .b11Projects button:nth-child(n+3){margin-top:0}
+ .b11Projects button:nth-child(n+3):before{display:none}
+ .b11Rail,.b11Desk{gap:6px;padding:12px}
+ .b11Projects button{padding:11px 6px}
+}
+@container (max-width:575px){
+ .b11 .b11Rail{flex-direction:column;gap:3px}
+ .b11 .b11Rail>div,.b11 .b11Rail>button{flex-direction:row;gap:10px;justify-content:flex-start;padding:9px 12px;text-align:left}
+ .b11 .b11Facts>div{justify-content:space-between;flex-wrap:wrap}
+ .b11Arrow{transform:rotate(90deg);font-size:1rem}
+ .b11Choices button{flex:1 1 106px;padding:9px 7px;font-size:.87rem}
+ .b11 .snippet pre,.b11Output{font-size:.81rem;padding:11px}
+ .b11Inset,.b11Question,.b11Next{padding:13px}
+ .b11Outside button span{gap:1px;flex-direction:column;align-items:flex-start}
+ .b11Outside button{text-align:left}
+}
+@container (max-width:360px){
+ .b11Projects{gap:7px}
+ .b11Projects button{font-size:.85rem}
+ .b11Projects span small{font-size:.78rem}
+ .b11 .b11Rail,.b11 .b11Desk{padding:8px}
+ .b11 .b11Choices button{flex-basis:90px}
+ .b11 .b11Facts>div{gap:4px;align-items:flex-start;flex-direction:column}
+ .b11 .b11Files{padding:12px 9px}
+ .b11 .b11Preview{padding:14px}
+ .b11 .btn{padding-inline:10px}
+}
+

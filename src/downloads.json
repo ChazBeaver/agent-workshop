@@ -1,0 +1,54 @@
+{
+  "originals": {
+    "AGENTS.md": "examples/platform-engineering/AGENTS.md.txt",
+    ".codex/agents/eks-investigator.toml": "examples/platform-engineering/roles/eks-investigator.toml",
+    ".codex/agents/ticket-writer.toml": "examples/platform-engineering/roles/ticket-writer.toml",
+    ".codex/agents/technical-reviewer.toml": "examples/platform-engineering/roles/technical-reviewer.toml",
+    ".codex/agents/gap-reviewer.toml": "examples/platform-engineering/roles/gap-reviewer.toml",
+    ".codex/agents/operations-reviewer.toml": "examples/platform-engineering/roles/operations-reviewer.toml",
+    ".agents/skills/investigate-eks/SKILL.md": "examples/platform-engineering/skills/investigate-eks/SKILL.md.txt",
+    ".agents/skills/investigate-eks/ticket-template.md": "examples/platform-engineering/skills/investigate-eks/ticket-template.md",
+    ".agents/skills/investigate-eks/review-criteria.md": "examples/platform-engineering/skills/investigate-eks/review-criteria.md",
+    ".agents/skills/investigate-eks/scripts/collect-evidence.sh": "examples/platform-engineering/skills/investigate-eks/scripts/collect-evidence.sh",
+    "lab.py": "examples/platform-engineering/lab.py",
+    "README.md": "examples/platform-engineering/README.md"
+  },
+  "capFiles": {
+    "rehearsal/README.md": "examples/rehearsal/README.md",
+    "rehearsal/replay.py": "examples/rehearsal/replay.py",
+    ".codex/agents/evidence-judge.toml": "examples/rehearsal/roles/evidence-judge.toml",
+    ".agents/skills/coordinate-incident/SKILL.md": "examples/rehearsal/skills/coordinate-incident/SKILL.md.txt"
+  },
+  "studentFiles": {
+    ".gitignore": "starter-kits/review-desk/gitignore.txt",
+    "README.md": "starter-kits/review-desk/README.md",
+    "examples/brief.json": "starter-kits/review-desk/examples/brief.json",
+    "examples/reviews-v1.json": "starter-kits/review-desk/examples/reviews-v1.json",
+    "examples/reviews-v2.json": "starter-kits/review-desk/examples/reviews-v2.json",
+    "examples/revision.json": "starter-kits/review-desk/examples/revision.json",
+    "practice.py": "starter-kits/review-desk/practice.py",
+    "projects/agentdots.json": "starter-kits/review-desk/projects/agentdots.json",
+    "projects/appdots.json": "starter-kits/review-desk/projects/appdots.json",
+    "projects/catalog.json": "starter-kits/review-desk/projects/catalog.json",
+    "projects/study-notes.json": "starter-kits/review-desk/projects/study-notes.json",
+    "reference.py": "starter-kits/review-desk/reference.py",
+    "starter.py": "starter-kits/review-desk/starter.py",
+    "team.py": "starter-kits/review-desk/team.py",
+    "test_team.py": "starter-kits/review-desk/test_team.py"
+  },
+  "localKit": {
+    "queue_lab.py": "examples/local-queue/queue_lab.py",
+    "test_queue_lab.py": "examples/local-queue/test_queue_lab.py",
+    "board_api.py": "examples/local-queue/board_api.py",
+    "compose.yaml": "examples/local-queue/compose.yaml",
+    "README.md": "examples/local-queue/README.md",
+    ".gitignore": "examples/local-queue/gitignore.txt"
+  },
+  "wsData": "examples/team-designer/incidents.json",
+  "wsCases": "examples/team-designer/cases.json",
+  "wsController": "examples/team-designer/controller.py",
+  "wsTests": "examples/team-designer/test_controller.py",
+  "wsCollector": "examples/team-designer/collect-evidence.sh",
+  "wsHandoff": "examples/team-designer/handoff.py",
+  "wsHandoffTests": "examples/team-designer/test_handoff.py"
+}

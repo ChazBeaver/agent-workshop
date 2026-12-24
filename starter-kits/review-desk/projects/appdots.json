@@ -1,0 +1,18 @@
+{
+  "project": "appdots",
+  "repository": "~/projects/appdots",
+  "workflow": "development",
+  "git_provider": "github",
+  "verification": [
+    "./test.sh",
+    "./doctor.sh"
+  ],
+  "review": {
+    "required": [
+      "technical",
+      "requirements",
+      "quality"
+    ],
+    "max_rounds": 3
+  }
+}

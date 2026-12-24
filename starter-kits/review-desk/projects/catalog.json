@@ -1,0 +1,17 @@
+{
+  "project": "catalog",
+  "repository": "~/projects/catalog",
+  "workflow": "development",
+  "git_provider": "github",
+  "verification": [
+    "python3 -m unittest"
+  ],
+  "review": {
+    "required": [
+      "technical",
+      "requirements",
+      "quality"
+    ],
+    "max_rounds": 3
+  }
+}

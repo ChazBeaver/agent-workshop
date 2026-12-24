@@ -1,0 +1,17 @@
+{
+  "project": "study-notes",
+  "repository": "~/projects/study-notes",
+  "workflow": "research",
+  "git_provider": "none",
+  "verification": [
+    "Check citations and remove private details"
+  ],
+  "review": {
+    "required": [
+      "technical",
+      "requirements",
+      "quality"
+    ],
+    "max_rounds": 3
+  }
+}

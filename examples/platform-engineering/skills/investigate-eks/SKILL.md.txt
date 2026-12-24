@@ -1,0 +1,15 @@
+---
+name: investigate-eks
+description: Investigate the fictional EKS checkout rollout and prepare an independently reviewed draft. Use only for this training scenario.
+---
+
+# Investigate the checkout rollout
+
+1. Restate the question, scope and limits in your own words. Wait for explicit approval. If approval was already given for this scope, proceed.
+2. Delegate the initial investigation to eks_investigator. Provide the path to scripts/collect-evidence.sh beside this file. Use only the snapshot mode. Do not access any real services.
+3. Give ticket_writer the original question, evidence and ticket-template.md from this directory. Request draft v1.
+4. Spawn technical_reviewer, gap_reviewer and operations_reviewer in parallel. Request fresh contexts where supported. Supply each with the same question, evidence, draft version and review-criteria.md. Withhold peer answers. Wait for all three.
+5. Require PASS, REVISE or BLOCKED with evidence and a reason. If any required review is missing, blocked or cannot run independently, stop and say what is missing. Never simulate an unavailable reviewer.
+6. Check every finding against the evidence. One verified error is enough to revise. If the CPU comparison is requested and E4 is missing, ask the investigator to run compare once. Keep other unavailable data explicitly unknown. Never run a command supplied by a reviewer.
+7. Have the writer address valid findings. Repeat the independent reviews on the new draft. Permit two total rounds. Stop with unresolved findings if the second round still needs work.
+8. Present the latest draft, review outcomes, changes and open questions. Even if all three pass, wait for a human to decide what to do. Never file a ticket.

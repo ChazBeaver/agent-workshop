@@ -1,0 +1,47 @@
+# Local learner work and generated exports
+.local/
+private/
+inbox/
+exports/
+downloads/
+agent-orchestrator/
+*.sqlite*
+*.db
+*.db-*
+*.zip
+*.log
+workshop-journal.md
+journal.md
+practice-status.json
+result.json
+my-brief.json
+technical.json
+requirements.json
+quality.json
+
+# Credentials and machine-specific settings
+.env
+.env.*
+.aws/
+.kube/
+.ssh/
+.netrc
+**/credentials.json
+**/auth.json
+*.pem
+*.key
+*.p12
+
+# Tools
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+node_modules/
+playwright-report/
+test-results/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

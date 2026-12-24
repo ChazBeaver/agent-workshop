@@ -1,0 +1,15 @@
+{
+  "id": "APP-1",
+  "project": "appdots",
+  "outcome": "Explain why an application belongs to the lite profile",
+  "acceptance": [
+    "Trace fzf through its group to the default lite profile.",
+    "Show why kubectl needs an add-on. Cite the supplied excerpts."
+  ],
+  "draft": "The default lite profile includes fzf. kubectl needs the devops add-on [E1, E3].",
+  "evidence": {
+    "E1": "packages/profiles.txt — lite = core. No profile lists devops.",
+    "E2": "packages/groups.txt — fzf is under [core].",
+    "E3": "packages/groups.txt — kubectl is under [devops]."
+  }
+}

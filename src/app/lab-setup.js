@@ -1,0 +1,36 @@
+function setupMode(){
+ const i=state.setupMode||0
+ const names=['Browser only','Codex CLI','Python + Codex']
+ let example
+ if(i===0) example='<h3>Learn the sequence offline</h3><p>Use the Next step section at the bottom of each page. Start with one folder. In the practice lab you’ll decide when to collect evidence, send a draft for review or stop. All responses are scripted. No installation, login or cluster access is needed.</p><div class="controls">'+textbtn('Optional preview · Practice lab','lab','lab')+'</div>'
+ if(i===1) example='<h3>Let Codex coordinate the team</h3><p>Download the project ZIP and extract it. In a terminal, open the extracted <code>platform-engineering</code> folder and run the command below. You need a signed-in Codex CLI, network access and available usage.</p>'+snippet('codex')+snippet(ask,'Paste into Codex chat','prompt')+'<p>The named skill asks Codex to delegate to five project roles and stop after two review rounds. That limit is a written instruction. Approve only the fictional scope and inspect the delegated threads with <code>/subagents</code>.</p>'
+ if(i===2) example='<h3>Let Python enforce the rules</h3><p>From the extracted project root, run the first command with Python 3.9 or newer. Type <code>go</code> for a scripted rehearsal. The second command is optional and uses the signed-in Codex CLI, network access and up to five model calls.</p>'+snippet('python3 lab.py','Offline replay')+snippet('python3 lab.py --codex','Optional model run')+'<p>Python starts two separate <code>codex exec</code> reviews, checks their structured replies and allows one revision. A missing result stops the run. This example embeds its own two reviewer prompts and does not invoke the five-role skill.</p><div class="controls">'+inspectBtn('lab.py')+'</div>'
+ return '<div class="setupChoices">'+tabs(names,'setupmode',i)+'</div><div class="setupMode" aria-live="polite">'+example+'</div>'
+}
+function setupPage(){
+ return '<div class="pageintro"><div class="eyebrow">Getting started</div><h1 class="plain">Choose your lab tools</h1><p>Start in the browser. When you want real agents, use <strong>Codex</strong>. Add <strong>Python</strong> when a rule like “stop after two rounds” must be enforced on every run.</p></div>'+
+ '<div class="setupPair"><section><h2>'+icon('shell',21)+'Codex runs the agents</h2><p>An <strong>agent harness</strong> is the software around the AI model. It supplies instructions and context, connects permitted tools and manages agent sessions.</p><p><strong>Example task</strong><br>Check whether the evidence supports the ticket’s claim that checkout is down.</p></section><section><h2>'+icon('tree',21)+'Python controls the loop</h2><p>An <strong>orchestrator</strong> decides what runs next. Codex can do that from a skill. A Python program can make the sequence, deadlines and stopping rules explicit in code.</p><p><strong>Example rule</strong><br>Wait for all three reviewers. If a verdict is missing after the allowed retries, stop and report the gap.</p></section></div>'+
+ card('Choose how to practice','<div id="setupModes">'+setupMode()+'</div>')+
+ card('Personal tools and cloud practice','<p>Keep your everyday workflow on your own machine. You’ll rehearse an EKS incident with fictional evidence, then build a personal queue with Python and SQLite. Use Kanboard locally if you want a real board. No AWS account is required.</p><p>Start in the browser. The local kit later includes a working Python exercise. Add live models or a cloud lab only when the learning objective calls for them. Those services may cost money.</p>')+
+ card('Codex or OpenCode 2.0?','<p><strong>Use Codex for this course.</strong> The role files in <code>.codex/agents/</code> use Codex’s TOML format. The optional Python integration calls <code>codex exec</code>. You can follow the examples as written.</p><p><strong>Try OpenCode 2.0 when comparing providers is the goal.</strong> It can discover skills in <code>.agents/skills/</code>. To port this project, translate the custom roles to Markdown in <code>.opencode/agents/</code>, check the skill’s delegation instructions, and adapt how Python launches workers and validates their output.</p><p>For a fair comparison, give both teams the same fictional ticket and evidence. Check which errors each catches, how long the run takes and whether it stops on a missing review.</p><details class="source"><summary>Official guides · online</summary><a href="'+docs[1]+'" target="_blank" rel="noopener noreferrer">Codex agents</a><a href="'+docs[3]+'" target="_blank" rel="noopener noreferrer">Codex exec</a><a href="https://opencode.ai/docs/agents/" target="_blank" rel="noopener noreferrer">OpenCode agents</a><a href="https://opencode.ai/docs/skills/" target="_blank" rel="noopener noreferrer">OpenCode skills</a><a href="https://opencode.ai/docs/providers/" target="_blank" rel="noopener noreferrer">OpenCode providers</a></details>')+
+ card('One setup for your workday','<p>Explore where to keep shared agents, skills and project rules. Trace everyday requests from Kubernetes and Terraform to code reviews, tickets and meeting notes.</p>'+wsControls(textbtn('Optional preview · Workplace guide','dyTab:0','folder')))+
+
+ '<div class="controls setupShort">'+textbtn('Preview the team builder','wsPage:0','code')+(state.lesson?textbtn('Resume lesson '+(state.lesson+1),'course'):'')+'</div>'
+}
+
+
+function rail(){return routeRail()}
+function hero(){let [title,desc,time]=courses[state.lesson];return '<section class="hero"><canvas aria-hidden="true"></canvas><div class="intro"><div class="meta"><b>CORE LESSON '+(state.lesson+1)+'</b><i></i><span>'+icon('clock',15)+time+' min</span></div><h1>'+title+'</h1><p>'+desc+'</p></div></section>'}
+function sec(title,desc){return '<div class="section"><h2>'+title+'</h2><p>'+desc+'</p></div>'}
+function tip(t){return '<div class="tip">'+icon('bulb',20)+'<div>'+t+'</div></div>'}
+function card(title,body){return '<section class="card"><h3>'+title+'</h3>'+body+'</section>'}
+function snippet(code,title='Terminal',type='shell'){
+ let id=copies.push(code)-1,content=type==='shell'?code.split('\n').map(l=>'<span class="prompt">$</span>'+esc(l)).join('\n'):esc(code)
+ return '<div class="snippet"><div class="between"><div class="row">'+icon(type==='shell'?'shell':'file',16)+esc(title)+'</div><button data-action="copy:'+id+'">'+icon('copy',15)+'Copy</button></div><pre><code>'+content+'</code></pre></div>'
+}
+function inspectBtn(p){return textbtn('Open in project files','edit:'+p,'pencil')}
+function filePreview(p){return snippet(file(p).trim(),p.split('/').pop(),'file')+inspectBtn(p)}
+function quizBlock(i){
+ let [q,options,right,why]=quiz[i],picked=state.answers[i],hit=picked===right
+ return '<section class="quiz" id="quiz"><div class="eyebrow">Quick check</div><h3>'+q+'</h3><div class="choices">'+options.map((a,j)=>'<button data-action="answer:'+j+'" aria-pressed="'+(j===picked)+'" class="choice '+(j===picked?hit?'correct':'wrong':'')+'"><span>'+('ABC'[j])+'</span><span>'+a+'</span></button>').join('')+'</div><div aria-live="polite">'+(picked!=null?'<div class="feedback '+(hit?'success':'caution')+'"><strong>'+(hit?'Correct. ':'Try again. ')+'</strong>'+why+'</div>':'')+'</div></section>'
+}

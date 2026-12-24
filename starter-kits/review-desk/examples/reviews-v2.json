@@ -1,0 +1,37 @@
+[
+  {
+    "id": "APP-1",
+    "version": 2,
+    "role": "technical",
+    "verdict": "pass",
+    "finding": "The group and profile excerpts support both membership claims.",
+    "refs": [
+      "E1",
+      "E2",
+      "E3"
+    ]
+  },
+  {
+    "id": "APP-1",
+    "version": 2,
+    "role": "requirements",
+    "verdict": "pass",
+    "finding": "The revision traces fzf through core and explains the kubectl exception.",
+    "refs": [
+      "E1",
+      "E2",
+      "E3"
+    ]
+  },
+  {
+    "id": "APP-1",
+    "version": 2,
+    "role": "quality",
+    "verdict": "pass",
+    "finding": "The example distinguishes a default profile from an optional add-on.",
+    "refs": [
+      "E1",
+      "E3"
+    ]
+  }
+]

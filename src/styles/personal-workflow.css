@@ -1,0 +1,58 @@
+.w11{min-width:0;overflow-wrap:anywhere}
+.w11 .pageintro{margin-bottom:22px}
+.w11 p{max-width:76ch;margin:10px 0;color:var(--body)}
+.w11 .w11Panel{border:1px solid var(--line);border-radius:17px;padding:clamp(16px,2.4vw,28px);margin:18px 0}
+.w11 .w11Panel h2{font-size:clamp(1.19rem,2.2vw,1.47rem);margin:6px 0 14px;scroll-margin-top:calc(var(--header) + 16px)}
+.w11 .w11Panel h3{margin-top:19px}
+.w11 .w11Panel>:last-child,.w11 details>:last-child{margin-bottom:0}
+.w11 details{margin:14px 0;background:var(--rail);border:1px solid var(--line);padding:14px 18px;border-radius:12px;min-width:0}
+.w11 details summary{color:var(--ink);font-weight:630;cursor:pointer}
+.w11 details[open] summary{margin-bottom:10px}
+.w11 .snippet .between{flex-wrap:wrap;gap:5px}
+.w11 .snippet .row{min-width:0}
+.w11 .snippet pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:none}
+.w11 .snippet pre code{white-space:inherit}
+.w11 button{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;scroll-margin-top:calc(var(--header) + 16px)}
+.w11 :is(button,summary,h2):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.w11Choices,.w11Actions,.w11Fields,.w11Columns{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+.w11Choices button,.w11Columns span,.w11Fields code{background:var(--rail);padding:10px 15px;border:1px solid var(--line);border-radius:10px;font-size:.91rem}
+.w11Choices button{min-height:43px}
+.w11 .w11Actions button{padding-block:10px}
+.w11 .w11Columns span,.w11 .w11Fields code{padding:6px 10px;font-size:.84rem}
+.w11 .w11Columns span:last-child{background:var(--cream);color:var(--warn);border-color:transparent}
+.w11Map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr) 20px) minmax(0,1fr);gap:10px;align-items:stretch;background:var(--lite);border:1px solid var(--line);border-radius:16px;padding:19px;margin:17px 0}
+.w11Map>span{display:flex;align-items:center;color:var(--accent)}
+.w11Box{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;border-radius:12px;line-height:1.35;background:var(--bg);border:1px solid var(--line);padding:16px 10px;font-size:.97rem}
+.w11Box svg{color:var(--accent);margin-bottom:3px}
+.w11Box small,.w11Lanes>div>span{font-size:.86rem;font-weight:460;color:var(--body)}
+.w11Box.w11Here,.w11Choices [aria-pressed=true],.w11Choices button:hover,.w11Map button:hover{border-color:var(--accent);background:var(--wash);color:var(--accent)}
+.w11Note,.w11 .w11Quote{padding:14px 17px;margin:13px 0;border-radius:10px;color:var(--ink);background:var(--wash);line-height:1.55}
+.w11 .w11Quote{border-left:3px solid var(--accent);max-width:none;background:var(--lite);border-radius:0 10px 10px 0}
+.w11Note.wait{background:var(--cream);color:var(--warn)}
+.w11Note.good{background:var(--mint);color:var(--valid)}
+.w11Lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.w11Lanes>div{padding:13px;background:var(--lite);border:1px solid var(--line);border-radius:12px;min-width:0}
+.w11Lanes>div>b{display:block;margin:0 0 10px;font-size:.92rem}
+.w11Task{display:grid;gap:4px;border-radius:8px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px 12px;font-size:.95rem}
+.w11Task small{color:var(--accent);font-weight:610}
+@media(max-width:780px){
+ .w11Map{padding:12px;gap:4px}
+ .w11Box{font-size:.91rem;padding:12px 6px}
+ .w11Lanes>div{padding:10px}
+ .w11Choices button{padding:9px 12px}
+ .w11 details{padding:13px}
+}
+@media(max-width:590px){
+ .w11Map,.w11Lanes{grid-template-columns:minmax(0,1fr)}
+ .w11Map{gap:0}
+ .w11Map>span{justify-self:center;transform:rotate(90deg)}
+ .w11Map .w11Box{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;row-gap:2px;justify-items:start;text-align:left;padding:10px 12px}
+ .w11Box svg{grid-row:span 2;margin:0}
+ .w11Lanes{gap:6px}
+ .w11Lanes>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+ .w11Lanes>div>b{margin:0}
+ .w11Task{padding:7px 9px;gap:1px}
+ .w11Choices button{flex-grow:1}
+ .w11 .w11Actions .btn{flex-grow:1;padding:10px}
+ .w11 .snippet pre{padding:12px}
+}

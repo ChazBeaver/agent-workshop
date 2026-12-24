@@ -1,0 +1,79 @@
+[
+  [
+    "clean",
+    "Complete evidence",
+    "ready",
+    1,
+    "A complete draft should reach a human after one review. No publication occurs."
+  ],
+  [
+    "claim",
+    "Invented root cause",
+    "ready",
+    2,
+    "The facts reviewer must reject an invented cause. Remove it and review v2."
+  ],
+  [
+    "gap",
+    "Missing evidence",
+    "ready",
+    2,
+    "A coverage reviewer must detect the missing citation and request a new draft."
+  ],
+  [
+    "ops",
+    "No recovery check",
+    "ready",
+    2,
+    "The operations reviewer requires a measurable recovery check before handoff."
+  ],
+  [
+    "retry",
+    "Transient timeout",
+    "ready",
+    1,
+    "The first reviewer needs one safe retry on the same version."
+  ],
+  [
+    "denied",
+    "Approval withheld",
+    "paused",
+    0,
+    "No investigation can start without an explicit yes for this scope."
+  ],
+  [
+    "missing",
+    "Reviewer unavailable",
+    "escalate",
+    1,
+    "After the retry budget, report the missing role. Other passes cannot replace it."
+  ],
+  [
+    "stale",
+    "Stale review",
+    "escalate",
+    1,
+    "The review refers to v0. Discard it and request a current review outside this run."
+  ],
+  [
+    "malformed",
+    "Broken handoff",
+    "escalate",
+    1,
+    "A missing verdict fails validation. Keep the draft and inspect the response contract."
+  ],
+  [
+    "conflict",
+    "Conflicting accounts",
+    "escalate",
+    1,
+    "A reviewer reports incompatible observations. Ask for a time-aligned source before proceeding."
+  ],
+  [
+    "loop",
+    "Repeated objection",
+    "escalate",
+    2,
+    "The same reason recurs after revision. Stop early and return both versions for human triage."
+  ]
+]
