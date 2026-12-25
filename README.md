@@ -16,7 +16,7 @@ Request → Scope → Draft ├── Requirements review ┼→ Check results �
 
 | In the workshop | What you can try |
 | --- | --- |
-| **Learning path** | Follow 23 steps in 11 chapters. Turn a sample Kanboard card into a reviewed change. |
+| **Learning path** | Follow 28 steps in 14 chapters. Take one request from a short memo through a reviewed change, a reader test and a decision about what to improve. |
 | **Team map** | Inspect each handoff and compare four project workflows. |
 | **Project files** | Read the examples, download the Python kit and build your own SQLite review desk. |
 | **Optional labs** | Explore 44 activities, including workplace tasks, team design and fictional incident investigations. |
@@ -30,6 +30,18 @@ Request → Scope → Draft ├── Requirements review ┼→ Check results �
 3. Expect the tests to pass and **three unfinished exercises**. Edit `starter.py` and replay the example using the [kit guide](starter-kits/review-desk/README.md).
 
 The kit checks decisions and records them locally. You provide the reviews. Git and ticket handoffs are simulated. Optional activities explain how to run a separate local Kanboard instance or call a configured Codex CLI. Those actions require your own setup and may use a network or a paid account. Reference links open external sites.
+
+## Follow the feedback
+
+```text
+Memo → card → draft → independent reviews → acceptance checks → reader test
+  ↑                                                                 ↓
+next request ← owner decision ← replay a counterexample ← redacted observation
+```
+
+The **Test real behavior** activity compares sample trials or 5–10 of your own cases. **Watch a reader** measures time, mistakes and help. **Continuous learning** separates run history, work items, private notes and reviewed guidance. The final capstone collects the evidence from all three.
+
+Use the [learning ledger](starter-kits/review-desk/README.md#4--learn-from-a-run) to record observations in the same local database as your practice run. A browser choice is a rehearsal. The CLI asks you to inspect the proposal again before saving a local decision. No agent can update its own rules through this exercise.
 
 ## Keep your work private
 

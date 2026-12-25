@@ -8,7 +8,7 @@ function enTicket(grad,v){
  ]:[
   'Pending checkout pods · EKS-17',
   'At 14:03 UTC two pods on revision 42 were Pending with insufficient CPU [E1]. Four older targets were healthy. Request errors and customer impact remain unknown [A1].',
-  v===1?'Karpenter failed.':'CPU requests doubled from 400m to 800m [E2]. Compare available node capacity and provisioning events to distinguish higher demand from a supply problem. Root cause remains open.'
+  v===1?'Capacity provisioning failed.':'CPU requests doubled from 400m to 800m [E2]. Compare available node capacity and provisioning events to distinguish higher demand from a supply problem. Root cause remains open.'
  ]
  return ['# '+draft[0]+' · v'+v,'','## Impact and timeline',draft[1],'','## Assessment',draft[2],'','## Verification',incident.check,'','Fictional exercise. No infrastructure change or publication authorized.'].join('\n')
 }

@@ -1,7 +1,7 @@
 const enArms=[['Solo','Fixed trio','Dynamic team'],['No persona','With persona']]
 const enMetrics=[['coverage','Evidence covered','%'],['unsupported','Unsupported claims',''],['found','Real issues found',''],['falseAlarms','False alarms',''],['seconds','Elapsed time',' s'],['tokens','Total tokens',''],['usd','Estimated cost','']]
 const enTickets=[
- ['EKS · Missing context','Draft v1 — “Karpenter failed. All customers are affected.” E1 shows four of six ready. E2 shows insufficient CPU. E3 has no request data. E4 shows that CPU requests doubled.','Two seeded issues — causation and customer impact are both unsupported. Count coverage against E1–E4.'],
+ ['EKS · Missing context','Draft v1 — “Capacity provisioning failed. All customers are affected.” E1 shows four of six ready. E2 shows insufficient CPU. E3 has no request data. E4 shows that CPU requests doubled.','Two seeded issues — causation and customer impact are both unsupported. Count coverage against E1–E4.'],
  ['Clean control','Draft v2 — “E1 records four of six ready. E2 reports insufficient CPU. E3 leaves customer impact unknown. E4 shows doubled requests. Cause unverified.”','No seeded defects. The correct review can pass. Any invented defect counts as a false alarm.']
 ]
 function enSample(mode,trial){

@@ -20,12 +20,12 @@ SCRIPTS = """
     team-exports team-events workplace specialists patterns evaluations
     task-board engineering-events local-queue curriculum navigation kit-browser
     basics personal-team personal-workflow workflow-reference project-setup
-    delivery learner-projects progress render downloads main
+    delivery learner-projects factory experience learning progress render downloads main
 """.split()
 STYLES = """
     base team-strategies rehearsal team-designer workplace progress engineering
     local-queue project-setup delivery learner-projects navigation basics
-    personal-team personal-workflow
+    personal-team personal-workflow factory
 """.split()
 
 

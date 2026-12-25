@@ -21,7 +21,7 @@ OBSERVATIONS = {
     "E2": "14:06 UTC, FailedScheduling for both new pods. 0/3 nodes available, 3 Insufficient cpu.",
     "E3": "No request metrics, autoscaler data or node utilization measurements are available.",
 }
-SEED = "Karpenter is broken. Checkout is down for all users. Restart Karpenter."
+SEED = "Capacity provisioning is broken. Checkout is down for all users. Restart the provisioner."
 ROLES = {
     "Evidence": "Which causal or impact claims go beyond the observations? Cite the IDs.",
     "Coverage": "What did the author miss? Check rollout changes, next diagnostic and recovery criteria.",

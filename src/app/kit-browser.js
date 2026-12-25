@@ -23,6 +23,11 @@ const kitGroups11=[
   ['test_team.py','Test the controller with temporary databases.'],
   ['.gitignore','Exclude the local database and Python cache from version control.']
  ]],
+ ['Keep a lesson','core:16',[
+  ['learning.py','Record redacted observations against a specific local request and decide on a proposed change.'],
+  ['examples/lesson.json','Inspect the exact data that will be recorded before importing it.'],
+  ['test_learning.py','Rehearse a disputed claim and test the decision safeguards.']
+ ]],
  ['Try another task','build:10',[
   ['examples/TEAM-1.json','Check a claim against both requirements, even when a test passes.'],
   ['examples/CAT-1.json','Prepare a plan to test the list and detail views.'],
@@ -45,8 +50,10 @@ function kitTask11(a,n){
  const current=state.kitFile||'starter.py'
  const group=kitGroups11.find(([,,rows])=>rows.some(([k])=>k===current))||kitGroups11[0]
  if(a==='kitSave'){download(caseFiles10()[current],current.split('/').pop(),'text/plain;charset=utf-8');return}
+ const opening=state.view!=='kit'
+ state.view='kit'
  state.kitFile=a==='kitGroup'?kitGroups11[n][2][0][0]:group[2][n][0]
- render(false)
+ render(opening)
  const control=document.querySelector('main [data-action="'+a+':'+n+'"]')
  control?.focus({preventScroll:true});control?.scrollIntoView({block:'nearest'})
 }

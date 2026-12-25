@@ -9,6 +9,7 @@ function chooseLesson(n){
 function task(a,el){
  const [act,x]=a.split(':'),n=Number(x)
  if($('modal').open&&!['glossary','reset'].includes(act))$('modal').close()
+ if(act==='factory'){factoryAction(x);return}
  if(act==='core'){state.coreIndex=n;state.view='core';render();return}
  if(act==='library'){state.view='library';render();return}
  if(['kit','kitPick','kitGroup','kitSave'].includes(act)){kitTask11(act,n);return}

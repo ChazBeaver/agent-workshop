@@ -10,7 +10,7 @@ function tree(edit=false){
  return '<div class="tree"><div class="treehead"><div class="eyebrow">Project explorer</div><button data-action="collapse" title="'+(expanded.size>1?'Collapse all':'Expand all')+'" aria-label="'+(expanded.size>1?'Collapse all':'Expand all')+'">'+icon(expanded.size>1?'collapse':'expand',17)+'</button></div>'+node('',0)+'</div>'
 }
 const info={
- '':['Project root','This is the top-level folder you open in Codex. You can name it anything. Everything you build in this course lives here.',0],
+ '':['Project root','This is the top-level folder you open in Codex. You can name it anything. Keep this optional starter lab here, separate from your personal Python kit.',0],
  'AGENTS.md':['Project rules','Codex reads this Markdown file when a session starts. Put project-wide expectations here, such as asking for approval before investigating.',1],
  '.codex':['Codex settings','The leading dot is part of the name. Codex looks inside this hidden folder for project settings and custom agent definitions.',2],
  [ag]:['Agent roles','Each TOML file defines one reusable specialist. Codex starts workers when you delegate a task to them.',2],

@@ -10,7 +10,7 @@ const currentSteps11=()=>inLabs11()?labSteps:routeSteps
 const resume11=()=>routeNext()?.action||'build:10'
 function corePage11(){
  const i=state.coreIndex
- return i<4?basics11(i):i<8?team11(i-4):flow11(i-8)
+ return i>=12?factoryPage(i):i<4?basics11(i):i<8?team11(i-4):flow11(i-8)
 }
 function header(){
  const lab=inLabs11(),id=routeId(),tabs=[
@@ -27,7 +27,7 @@ function header(){
  '<div class="tools">'+ib(state.dark?'Light mode':'Dark mode','theme',state.dark?'sun':'moon',21)+btn(exportBtn[0],exportBtn[1],'primary','download','aria-label="Download '+exportBtn[0]+'" title="Download '+exportBtn[0]+'"')+'</div>'
 }
 function flowAtlas(){
- const rows=[['1–3','Set the rules','Your repos & first skill','core:0'],['4–5','Design the team','Roles & routing','core:4'],['6–8','Build the loop','Kanboard → Python → review','core:9'],['9–11','Prove it works','Tests → recovery → capstone','core:7']]
+ const rows=[['1–3','Set the rules','Your repos & first skill','core:0'],['4–5','Design the team','Roles & routing','core:4'],['6–9','Build the loop','Memo → board → Python → review','core:12'],['10–14','Improve the team','Test → observe → learn → reuse','core:7']]
  return '<div class="flowAtlas">'+rows.map(([n,a,b,action])=>'<button data-action="'+action+'"><small>CH '+n+'</small><b>'+a+'</b><span>'+b+'</span></button>').join('')+'</div>'
 }
 function chapterList11(optional=false){
@@ -40,13 +40,13 @@ function chapterList11(optional=false){
 function routeHome(){
  const next=routeNext(),last=lookupStep(state.route.last),count=routeCount()
  const label=next?(count?'Continue · '+next.label:'Start with setup'):'Review the capstone'
- return '<div class="journey"><section class="hero pathHero"><canvas aria-hidden="true"></canvas><div class="intro"><div class="meta"><b>PERSONAL LEARNING PATH</b><i></i>'+chapters.length+' chapters</div><h1>Build your agent team</h1><p>Use four sample projects to turn a Kanboard card into a reviewed change with Python and SQLite.</p><div class="controls">'+btn(label,resume11(),'primary',next?'play':'check')+'</div></div></section>'+
+ return '<div class="journey"><section class="hero pathHero"><canvas aria-hidden="true"></canvas><div class="intro"><div class="meta"><b>PERSONAL LEARNING PATH</b><i></i>'+chapters.length+' chapters</div><h1>Build your agent team</h1><p>Take a request from a short memo to a reviewed change. Test it with a reader and teach your team what to improve.</p><div class="controls">'+btn(label,resume11(),'primary',next?'play':'check')+'</div></div></section>'+
  (last&&!last.optional&&last.action!==next?.action?'<div class="pathResume"><span>Last opened</span>'+textbtn(last.label,last.action,'book')+'</div>':'')+
  '<div class="pathTitle"><h2>Your learning path</h2><span class="tag">'+count+' of '+routeSteps.length+' steps complete</span></div>'+
  '<p class="pathDesc">Open a chapter or '+textbtn('explore the team map','build:6','tree')+' first. Only the steps here count toward completion.</p>'+flowAtlas()+
  chapterList11()+
  '<div class="pathSmall">'+(persist?'Progress saves in this browser.':'Storage is unavailable. Progress lasts for this session.')+' Mark a step complete after practicing it. The capstone asks you to record what you tested.</div>'+
- '<details class="pathHelp"><summary>What will I have at the end?</summary><p>Your local project can store requests, prepare separate review packets, record corrections and pause for a human decision. You write three Python functions and test the result. The offline workshop simulates external actions. You choose when to connect real services.</p>'+wsControls(textbtn('Inspect the project files','kit','folder'),textbtn('See the capstone','build:8','check'))+'</details>'+
+ '<details class="pathHelp"><summary>What will I have at the end?</summary><p>Your local project can store requests, prepare separate review packets, record corrections and pause for a human decision. You’ll test the result with a reader and turn feedback into one reviewed improvement. You write three Python functions and test the result. The offline workshop simulates external actions. You choose when to connect real services.</p>'+wsControls(textbtn('Inspect the project files','kit','folder'),textbtn('See the capstone','build:8','check'))+'</details>'+
  '<details class="pathHelp"><summary>What stays on this device?</summary><p>Your answers, project edits and journal stay in this browser when storage is available. Use fictional data. Downloads can include your own text, so inspect them before sharing. A new copy on another device starts fresh.</p></details>'+
  '<details class="pathHelp"><summary>What’s in the optional labs?</summary><p>Use the practice library for extra examples, custom teams and simulations. Their checkmarks are separate. Completed personal steps and your project notes stay with the main path.</p>'+wsControls(textbtn('Browse optional labs','library','lab'))+'</details></div>'
 }
@@ -79,7 +79,7 @@ function resetChoice11(){
  const labs=inLabs11()
  popup(labs?'Reset optional lab progress?':'Reset personal progress?',(labs?
  '<p>Clear lab checkmarks, exercises, quiz answers, case logs and practice boards. Keep your file edits, team designs, persona draft, imported scores, personal path and journal.</p>':
- '<p>Clear your learning path checkmarks, practice decisions, drafts, profiles and capstone notes. Your optional labs and downloaded files stay unchanged. Export your notes and drafts first.</p>')+
+ '<p>Clear your learning path checkmarks, practice decisions, drafts, profiles, reader observations, learning proposals and capstone notes. Your optional labs and downloaded files stay unchanged. Export your notes and drafts first. SQLite records remain in your extracted folder.</p>')+
  wsControls(btn('Cancel','close'),...(labs?[]:[textbtn('Download journal','pJournal','download')]),btn('Reset progress',labs?'clearLabs11':'clearPath11','primary')))
 }
 function clear11(labs){
@@ -96,7 +96,7 @@ function clear11(labs){
  }else{
   state.route.last=null
   state.route.done=state.route.done.filter(k=>lookupStep(k)?.optional)
-  for(const k of ['basics11','team11','flow11','coreIndex','foundation10','delivery10','workshop10','buildIndex','kitFile'])delete state[k]
+  for(const k of ['basics11','team11','flow11','factory','coreIndex','foundation10','delivery10','workshop10','buildIndex','kitFile'])delete state[k]
   state.view='path'
  }
  render();notify(labs?'Lab progress reset':'Personal path reset')

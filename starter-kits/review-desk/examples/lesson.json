@@ -1,0 +1,37 @@
+{
+  "id": "APP-1",
+  "version": 2,
+  "project": "appdots",
+  "topic": "profile-claims",
+  "target": ".codex/agents/technical-reviewer.toml",
+  "observation": "Synthetic replay against APP-1 v2 evidence. A false default claim can pass a citation-ID check.",
+  "proposal": "For each default or add-on claim, compare the package group with the groups selected by lite. Cite both sources. Stop on missing evidence.",
+  "replay": [
+    {
+      "input": "kubectl · included",
+      "want": "reject",
+      "before": "pass",
+      "after": "reject"
+    },
+    {
+      "input": "kubectl · add-on",
+      "want": "pass",
+      "before": "pass",
+      "after": "pass"
+    },
+    {
+      "input": "fzf · included",
+      "want": "pass",
+      "before": "pass",
+      "after": "pass"
+    },
+    {
+      "input": "unknown-app · included",
+      "want": "stop",
+      "before": "stop",
+      "after": "stop"
+    }
+  ],
+  "decision": "approve",
+  "rollback": "Restore the previous reviewer instruction and rerun both the false claim and valid exception."
+}

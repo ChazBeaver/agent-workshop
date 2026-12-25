@@ -78,3 +78,34 @@ python3 team.py status DOC-7
 A blocked, stale, missing or invalid result stops the request. Repeated change requests with matching text or a repeated draft and evidence also stop it. The desk checks structure and references. You verify reviewer independence and whether the cited evidence really supports each claim.
 
 **Privacy** · Keep real briefs, packets and reviews outside Git. The hidden **.local/** folder holds unencrypted SQLite history next to this kit. Close the CLI before copying the folder for a private backup. To share progress, inspect `status` first. It includes IDs and project names, and omits excerpts, paths and notes. Keep `history` private.
+
+## 4 · Learn from a run
+
+The board remembers what happened. A short observation captures what you learned.
+Use an approved request at its current version. Keep the text anonymous and free of secrets.
+
+```sh
+python3 learning.py note APP-1 2 missing-group failure skill
+python3 learning.py note APP-1 2 clear-answer success notes
+python3 learning.py note APP-1 2 confusing-label feedback board
+python3 learning.py list APP-1
+```
+
+Enter the observation at the prompt. For example, “Naming core let a reader explain why fzf is included.” Use a unique topic per version. A retry under the same key stops. The `home` label names the intended destination. You still decide whether to create a task, private note, or reviewed change.
+
+### Check a proposed improvement
+
+Finish the supplied APP-1 walkthrough through all three v2 passes. Run the independent exercise on what happens if the verdicts agree on a false claim. Inspect the old and proposed results in `examples/lesson.json`.
+
+```sh
+python3 -m unittest -v test_learning.Learning.test_false_consensus
+python3 learning.py record examples/lesson.json
+python3 learning.py list APP-1
+python3 learning.py decide APP-1 2
+```
+
+Use your browser download `lesson.json` **instead of** the supplied example to record your own rehearsal. The personal ZIP stores that file in `inbox/` when available. Work in the folder that already contains your board. For the learner board use `python3 learning.py --student` before each subcommand.
+
+The sample proposal is deliberately limited to APP-1 v2 and the two teaching rules. The program checks the evidence and replay against an independent answer key. Inspect the proposal and type `approve`, `reject` or `escalate`. Practice choices never authorize a local decision. Each board accepts one immutable proposal per APP-1 version. Use a fresh extraction to rehearse a different proposal.
+
+The `lessons` table sits beside `requests` in the same unencrypted SQLite file. It records decisions, timestamps and scope. It never edits a repository or sends a ticket. Preserve the database in a private backup and verify entries with `list` after restoring. For another project start with `note`. Compare recurring topics across approved runs, write a new fixture with a valid counterexample and ask the owner to review the smallest change. Retire a rule if later results regress.

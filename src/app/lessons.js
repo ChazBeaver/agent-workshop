@@ -18,6 +18,13 @@ const quiz=[
 ['Two reviewers pass the draft. One shows that a customer outage claim lacks evidence. What should happen?',['Accept the majority vote','Verify the finding, correct the claim and review again','Remove the reviewer from the next round'],1,'A single verified problem is enough to revise. More votes cannot establish an outage.'],
 ['The second and final round still has a material gap. What should the controller do?',['Stop and report the unresolved finding','Keep retrying until someone approves','Publish the latest draft anyway'],0,'A bounded loop stops at its limit. Send the latest draft, evidence and unresolved problem to a human.']]
 const glossary={
+ 'Engineering memo':'A short agreement about who needs a change, its limits and what success looks like.',
+ 'Behavioral evaluation':'A comparison between an expected outcome and the observed response on the same input.',
+ 'Launch blocker':'A failure serious enough to stop a release even when other tests pass.',
+ 'Counterexample':'A case that exposes an overbroad rule. A valid add-on explanation should still pass after fixing a false default claim.',
+ 'Learning curator':'A read-only reviewer that links a recurring observation to a proposed improvement and a test. A person decides whether to adopt it.',
+ 'Software factory':'A repeatable process for turning a request into a reviewed change, checking its usefulness and improving the next run.',
+ 'Decision record':'A short project document explaining a design choice, its alternatives and trade-offs.',
  'Appdots':'The repository that defines your application groups and profiles. The workshop uses its package lists as practice evidence.',
  'Agentdots':'The repository that owns your shared agent instructions and portable skills.',
  'Brief':'The request, acceptance checks, proposed draft and evidence for one task.',
@@ -49,7 +56,6 @@ const glossary={
  'Evidence':'An observation you can check. An ID such as E2 lets a reviewer trace a claim back to its source.',
  'Fan-out and fan-in':'Start separate jobs in parallel, then wait for all the required results before making a decision.',
  'JSON':'A structured text format. A controller can read named fields such as verdict and note.',
- 'Karpenter':'Software that can provision Kubernetes nodes. A scheduling failure alone does not prove that Karpenter is installed or broken.',
  'Markdown (.md)':'A text format for documents. A # introduces a heading and a dash starts a list item.',
  'Orchestrator':'The main agent or program that assigns work, collects results and decides which step comes next.',
  'Pod':'A Kubernetes unit that runs one or more containers. A Pending pod may still be waiting to be scheduled onto a machine.',

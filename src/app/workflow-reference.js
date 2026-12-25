@@ -1,4 +1,9 @@
 const carry={
+ 'core:12':'Start with the appdots profile you registered. The owner agrees to the outcome before a planner proposes any cards.',
+ 'core:13':'One regression test catches a known mistake. A matrix tells you which remaining risks should stop a release.',
+ 'core:14':'Return to story #42. The result of task #43 still needs a human check.',
+ 'core:15':'Your reader observation can become several linked records. Decide which one owns each fact.',
+ 'core:16':'Propose one change and keep a counterexample. The final mission will collect your decision with the earlier evidence.',
  'setup':'These optional labs use a fictional checkout issue. Work in a separate folder from your personal project.',
  'lesson:3':'The skill names files you will build next. You can inspect the completed examples now.',
  'files':'Look for the files your procedure names. Changes here belong to the starter project only.',
@@ -24,7 +29,7 @@ function flowHint(id){
 }
 function flowReference(){
  return '<details class="pathHelp"><summary>Which files belong to which exercise?</summary><p>Each ZIP is complete. Extract it into its own directory to keep different versions of the same filename separate.</p>'+
- wsTable([['Starter project','The original rollout. Use the editable files, the five-role skill or a smaller two-reviewer Python demo.'],['Practice team','The Builder uses a separate checkout snapshot with EKS and AWS impact packets. Its controller supports 11 tests.'],['Local project kit','A fresh default practice team with a SQLite queue. The optional Kanboard adapter runs separately.'],['Personal Python kit','The new agent-orchestrator folder with starter.py. Use it for Chapters 7 and 11. Keep it separate from the earlier queue kit.'],['Guided EKS rehearsal','The original rollout with a judge and multiple writers. Its decision log stays separate.'],['Incident team and queue','Incident 42 has its own evidence. Both incident downloads use the team you designed.']],['Download','What it contains'])+
+ wsTable([['Starter project','The original rollout. Use the editable files, the five-role skill or a smaller two-reviewer Python demo.'],['Practice team','The Builder uses a separate checkout snapshot with EKS and AWS impact packets. Its controller supports 11 tests.'],['Local project kit','A fresh default practice team with a SQLite queue. The optional Kanboard adapter runs separately.'],['Personal Python kit','Use starter.py for Python orchestration, evaluation, continuous learning and the personal capstone. The queue kit also uses agent-orchestrator/. Extract each into a separate parent folder.'],['Guided EKS rehearsal','The original rollout with a judge and multiple writers. Its decision log stays separate.'],['Incident team and queue','Incident 42 has its own evidence. Both incident downloads use the team you designed.']],['Download','What it contains'])+
  '<p>Evidence IDs such as E1 belong to their own packet. The original rollout changes CPU requests from 250m to 1000m. The Builder and local practice use another rollout, from 400m to 800m. Start each exercise with its supplied data. Browser progress stays attached to its original activity.</p></details>'
 }
 function finalQueue(){

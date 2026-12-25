@@ -27,7 +27,7 @@ function map10(){
  ['Technical','Is it true?','lab','Check the draft against the evidence. Return the claim and its reference. Keep the other verdicts hidden.','core:6'],
  ['Requirements','Is it complete?','check','Map each requested behavior to a check. Flag anything missing even when the available tests pass.','core:7'],
  ['Quality','Is it usable?','bulb','Try a counterexample. Check that another person can repeat the result safely and see where the evidence ends.','core:4'],
- ['You',output,'check',route==='research'?'Even after three passes, this research note stays local. Compare NOTE-1 and CAT-1 in step 2 to see how the workflow controls the destination.':'Three passes open a human decision. A request for changes goes back to the writer, then all three review the new version. A blocker or repeated failure stops the run.',route==='research'?'build:10':'build:4']
+ ['You',output,'check',route==='research'?'Even after three passes, this research note stays local. Compare NOTE-1 and CAT-1 in the final capstone mission to see how the workflow controls the destination.':'Three passes open a human decision. A request for changes goes back to the writer, then all three review the new version. A blocker or repeated failure stops the run.',route==='research'?'build:10':'build:4']
  ]
  const box=i=>'<button aria-controls="p10Detail" data-action="pNode:'+i+'" aria-pressed="'+(m.node===i)+'">'+icon(nodes[i][2],18)+'<strong>'+nodes[i][0]+'</strong><small>'+nodes[i][1]+'</small></button>'
  const k=nodes[m.node]
@@ -38,6 +38,8 @@ function map10(){
  '<div class="p10Branch"><span>One frozen draft · Three private reviews</span></div><div class="p10Triple">'+box(5)+box(6)+box(7)+'</div><div class="p10Branch reverse"><span>Collect all verdicts</span></div>'+
  '<div class="p10End"><span>↶ &nbsp; Revise and repeat</span>'+box(8)+'<span>Blocked → stop</span></div></div>'+
  '<div class="p10Call" id="p10Detail" tabindex="-1" role="region" aria-labelledby="p10DetailName" aria-live="polite"><h3 id="p10DetailName">'+k[0]+' · '+k[1]+'</h3><p>'+k[3]+'</p>'+wsControls(textbtn('Back to selected box','pBack','up'),textbtn('Explore this step',k[4],'right'))+'</div>'+
+ '<div class="factory">'+fxMore('After review · How the team learns',fxFlow([['Owner','Approve a memo'],['Team','Test one change'],['Reader','Report friction'],['Curator','Propose a better rule']])+
+ '<p>The controller stores run history. The curator proposes one change. A person checks the evidence before anything becomes a shared rule.</p>'+wsControls(textbtn('Scope','core:12'),textbtn('Test','core:13'),textbtn('Observe','core:14'),textbtn('Learn','core:16')))+'</div>'+
  card('Build one layer at a time',rail10([['Rehearse','Offline examples'],['Implement','Kanboard + Python + SQLite'],['Connect later','Agent and Git APIs']])+
  '<p>Use Kanboard to organize requests and the Python kit to track runs locally. You transfer a card by hand and supply separate reviews. The diagram shows where automated connections and hosted pull requests can fit later.</p>')+
  '<details class="pathHelp"><summary>How would a larger engineering team divide this work?</summary>'+
@@ -92,29 +94,35 @@ function caseFiles10(){
  for(const b of extraBriefs10)files['examples/'+b.id+'.json']=JSON.stringify(b,null,2)+'\n'
  files['WORKSHOP.md']=['# Personal capstone','Start with README.md and the three exercises. Keep this extraction for APP-1. The reference and --student boards are separate.',
  '## Additional examples', ...extraBriefs10.map(x=>'- examples/'+x.id+'.json — '+x.outcome+'. Run python3 team.py start examples/'+x.id+'.json once, then follow README.md using '+x.id+' as the ID.'),
- '## Change ownership','Use a private scratch directory. Do not change a real project or publish any result during this exercise. SQLite history belongs outside Git.'].join('\n\n')+'\n'
+ '## Change ownership','Use a private scratch directory. Do not change a real project or publish any result during this exercise. SQLite history belongs outside Git. After the v2 reviews, follow README section 4 to record a lesson and inspect its decision.'].join('\n\n')+'\n'
  return files
 }
-function kitExport10(personal){
+function kitFiles10(personal){
  const data=caseFiles10(),profile=personal?foundation10Config():null
  if(personal){
   if(!profile){notify('Correct your project profile before exporting.');return}
-  data['inbox/'+profile.project+'.json']=JSON.stringify(profile,null,2)+'\n'
+  data['inbox/projects/'+profile.project+'.json']=JSON.stringify(profile,null,2)+'\n'
   data['inbox/journal.md']=report10()
-  data['inbox/README.md']='Compare '+profile.project+'.json with projects/ before copying it to that directory in a scratch extraction. Inbox files are inactive. Keep your existing board and learner edits in their original directory. This is a fresh kit and contains no local database or Python edits.\n'
+  if(factory().decision)data['inbox/lesson.json']=lessonJSON()
+  data['inbox/README.md']='Compare inbox/projects/'+profile.project+'.json with projects/ before copying the reviewed profile there in a scratch extraction. If present, inbox/lesson.json is a separate learning proposal. Review it with learning.py in the folder containing your existing APP-1 board. Inbox files are inactive. Keep your existing board and learner edits in their original directory. This is a fresh kit and contains no local database or Python edits.\n'
  }
+ return data
+}
+function kitExport10(personal){
+ const data=kitFiles10(personal)
+ if(!data)return
  download(bundle(data,'agent-orchestrator'),personal?'my-agent-workshop.zip':'agent-orchestrator.zip','application/zip')
 }
 function missionBody10(i){
  if(i===0)return card('1 · Make one small backlog card','<p><strong>TEAM-1</strong> &nbsp; A reviewer trusted the test summary. Propose one check for <code>review-changes</code>. Start with the sample procedure in the skill lab.</p>'+
- wsControls(textbtn('Revisit the ownership audit','build:0','folder'),textbtn('Open the Review experiment tab in the skill lab','build:1','pencil'),textbtn('See the appdots board example','build:3','tree'))+
+ wsControls(textbtn('Revisit the ownership audit','build:0','folder'),textbtn('Open the Review experiment tab in the skill lab','pSkill:2','pencil'),textbtn('See the appdots board example','build:3','tree'))+
  '<p>Work on a private copy. Keep the current version. Turn the repeated mistake into a fixture before proposing a change.</p>')+
  card('2 · Run a tiny experiment','<p><strong>C1</strong> Valid input exits 0. &nbsp; <strong>C2</strong> Empty input must exit nonzero.</p>'+
  snippet('def check(value):\n    return 0\n\nassert check("ok") == 0  # C1','Save as check.py · scratch folder','code')+
  '<p>Run <code>python3 check.py</code>. Add an assertion for C2 and run it again. Fix the function, then rerun both checks.</p>'+
  '<details><summary>Show the missing check and a fix</summary>'+snippet('def check(value):\n    return 0 if value else 1\n\nassert check("ok") == 0\nassert check("") != 0','A passing control','code')+'<p>Write your rule in a scratch copy of the review procedure. Ask an independent reader to score the original and corrected scripts without the answer key. Compare both results with C1 and C2.</p></details>'+
  '<details><summary>Turn the example into a repeatable test</summary><p>Save the broken and fixed versions of <code>check.py</code> separately. A careful reviewer should flag the first and accept the second. Keep the expected results separate from the reviewer’s input.</p><p>Try <code>examples/TEAM-1.json</code> in the kit. Give each reviewer a private packet. Keep trial reports outside Git. Propose a shared edit only if the evidence shows a gap.</p></details>')
- if(i===1)return card('1 · Resume your local desk','<p>Work inside the same extracted kit as Chapter 7. These commands use your finished <code>starter.py</code>. Omitting <code>--student</code> selects a separate reference board.</p>'+
+ if(i===1)return card('1 · Resume your local desk','<p>Work inside the same kit you extracted in Python orchestration. These commands use your finished <code>starter.py</code>. Omitting <code>--student</code> selects a separate reference board.</p>'+
  wsControls(textbtn('Return to the coding lab','build:7','code'),btn('Get a fresh kit','pKit','','download'))+
  snippet('python3 team.py --student board','Find APP-1')+
  '<details><summary>APP-1 is missing</summary><p>Run once. Type <code>go</code> only if the summary matches the supplied practice request.</p>'+snippet('python3 team.py --student start examples/brief.json')+'</details>')+
@@ -164,18 +172,18 @@ function report10(){
  return ['## '+(i+1)+' · '+s.repo+' · '+(isDone('build:'+(8+i))?'recorded':'in progress'),s.goal,
  'Question · '+s.q,'Decision · '+(p.answer==null?'Pending':s.choices[p.answer]+(p.answer===s.right?' (correct)':' (try again)')),...s.checks.map((t,j)=>'- ['+(p['check'+j]?'x':' ')+'] '+t),
  s.note,(p.note||'No notes yet.').split('\n').map(x=>'    '+x).join('\n'),...(i===1?['APP-1 status fields · '+(p.receipt?'matched':'no match recorded')]:[])]
- }), '## Next connection','Read a single approved card, check its identity and version, then run the local loop. Keep external writes disabled until their own approval and reconciliation checks are in place.'].join('\n\n')+'\n'
+ }), factoryJournal(), '## Next connection','Read a single approved card, check its identity and version, then run the local loop. Keep external writes disabled until their own approval and reconciliation checks are in place.'].join('\n\n')+'\n'
 }
 function missionValid10(i){
  const p=home10().pages[i]
- return p.answer===missions10[i].right&&p.check0&&p.check1&&p.note?.trim().length>=12
+ return (i!==2||!factoryMissing())&&p.answer===missions10[i].right&&p.check0&&p.check1&&p.note?.trim().length>=12
 }
 function mission10(i){
  const m=missions10[i],p=home10().pages[i],b=8+i,done=isDone('build:'+b)
  const ok=p.answer===m.right
  return heading10('Personal capstone · '+(i+1)+' of 3 · '+m.repo,m.name,m.goal)+
  '<div class="p10Trail">'+missions10.map((x,j)=>'<button data-action="build:'+(j+8)+'" aria-pressed="'+(i===j)+'">'+(isDone('build:'+(j+8))?icon('check',16):j+1+' · ')+x.repo+'</button>').join('')+'</div>'+
- rail10(m.chain)+missionBody10(i)+
+ rail10(m.chain)+missionBody10(i)+(i===2?factorySummary():'')+
  card('3 · Check your judgment','<p>'+m.q+'</p>'+tabs10(m.choices,'pJudge',p.answer)+(p.answer==null?'':wsReport((ok?'Correct. ':'Check again. ')+m.why,ok)))+
  '<section class="card p10Evidence" id="p10Evidence"><h3>4 · Record your evidence</h3><p>Self-check after doing the work. Save a short, non-sensitive observation. Your browser keeps these notes locally.</p>'+
  m.checks.map((t,j)=>'<label><input type="checkbox" data-p10="check'+j+'" '+(p['check'+j]?'checked':'')+'>'+t+'</label>').join('')+
@@ -186,14 +194,14 @@ function mission10(i){
 }
 function evidenceStatus10(i){
  const p=home10().pages[i]
- return '<small>'+(p.answer!==missions10[i].right?'Answer the judgment question correctly first.':!p.check0||!p.check1?'Confirm both checks when you have done them.':!(p.note?.trim().length>=12)?'Enter at least 12 characters of evidence.':isDone('build:'+(8+i))?'Self-check recorded.':'Ready to record your self-check.')+'</small>'
+ return '<small>'+(i===2&&factoryMissing()?'Complete the missing workshop evidence above first.':p.answer!==missions10[i].right?'Answer the judgment question correctly first.':!p.check0||!p.check1?'Confirm both checks when you have done them.':!(p.note?.trim().length>=12)?'Enter at least 12 characters of evidence.':isDone('build:'+(8+i))?'Self-check recorded.':'Ready to record your self-check.')+'</small>'
 }
 function finish10(){
  const profile=foundation10Config(),complete=missions10.every((_,j)=>isDone('build:'+(8+j)))
  return '<section class="p10WrapUp"><div class="eyebrow">Your local product</div><h2>'+(complete?'Capstone complete · self-reported':'Your reusable review desk')+'</h2>'+
  '<p>One Python controller, a private SQLite board, three reviewer packets and one project profile per repository.</p>'+
  '<div class="p10Results">'+missions10.map((s,j)=>'<button data-action="build:'+(8+j)+'">'+icon(isDone('build:'+(8+j))?'check':'pencil',17)+s.repo+' · '+(isDone('build:'+(8+j))?'Recorded':'Open')+'</button>').join('')+'</div>'+
- '<p>'+(profile?'Your selected profile is <strong>'+esc(profile.project)+'</strong>. The ZIP adds it and your journal under <code>inbox/</code>. Keep this personal export private.':'Fix the selected project profile to enable the personalized kit.')+' Your own Python edits and database stay in your extracted working folder. Keep that folder.</p>'+
+ '<p>'+(profile?'Your selected profile is <strong>'+esc(profile.project)+'</strong>. The ZIP adds it, your journal and any completed learning proposal under <code>inbox/</code>. Keep this personal export private.':'Fix the selected project profile to enable the personalized kit.')+' Your own Python edits and database stay in your extracted working folder. Keep that folder.</p>'+
  wsControls(btn('Export kit + journal','pMine','primary','download',profile?'':'disabled'),textbtn('Select a profile','build:2','folder'))+
  '<details><summary>How to go from local practice to real work</summary>'+wsTable([['1 · First real task','Copy the sample brief to a private folder. Use a new ID and redacted evidence. Give the three packets to independent readers. Verify citations before handoff.'],['2 · Kanboard','Start with a read-only adapter. Map each project and card revision to one local run. Compare remote state before writing or retrying.'],['3 · Agents','Replace one manual packet at a time with a restricted worker. Validate its JSON. Set time and cost limits. Stop on missing evidence.'],['4 · Git','Use an isolated workspace. Bind approvals and CI to the reviewed revision. Ask before branch creation, commits, pushes, publication and merge. Verify the result before closing.'],['5 · Grow when needed','Restore to a private test folder first. Move the single writer and its data together to a small home server only when useful. Keep work credentials and data separate.']],['Add next','Safe first experiment'])+
  wsControls(textbtn('Card intake','core:10'),textbtn('Delivery rehearsal','build:4'),textbtn('Restore drill','build:5'))+'</details></section>'
@@ -208,6 +216,7 @@ function p10Task(act,n,el){
  const m=home10(),i=state.buildIndex-8
  switch(act){
  case 'build':state.buildIndex=n;state.view='build';render();return
+ case 'pSkill':f10Workshop.selectSkill(n);task('build:1');return
  case 'pKit':kitExport10(false);return
  case 'pMine':kitExport10(true);return
  case 'pJournal':download(report10(),'workshop-journal.md','text/markdown;charset=utf-8');return
@@ -230,6 +239,7 @@ function p10Task(act,n,el){
   if(!missionValid10(i))return
   routeMark(routeId());render(false);$('p10Evidence').scrollIntoView({block:'nearest'});notify('Self-check recorded');return
  case 'pFocus':{
+  if(i===2&&factoryMissing()){task('core:'+factoryMissing());return}
   const target=state.view==='ws'?(document.querySelector('[data-action="wsGraduate"]:enabled')||document.querySelector('main [data-action="wsPage:0"]')):
    m.pages[i]?.answer!==missions10[i]?.right?document.querySelector('[data-action="pJudge:0"]'):
    document.querySelector('#p10Evidence input:not(:checked)')||(!missionValid10(i)?document.querySelector('[data-p10="note"]'):document.querySelector('[data-action="pRecord"]'))

@@ -144,7 +144,7 @@ for folder in (".codex/skills", ".agents/skills",
    `<div class="f10advance"><strong>${count} / 4 reviewed</strong>${count<4?button('pending','Next open case','right'):icon('check',20)}</div>`)+
    card('Draft your cleanup proposal','<p>Linked copies can stay. For two distinct files with overlapping instructions, compare their contents and ask the owner before merging or removing anything.</p>'+
     field('note','What would you keep, change or investigate?',d.note,2,800)+actions('plan','Export review notes')+
-    details('Try one improvement outside your live setup','<p>Suppose a reviewer passed a change because its tests were green. Read the sample <code>review-changes</code> procedure in the next lesson. Keep a private copy, add a failing example and compare before and after. Use the review experiment in the skill builder.</p>')+
+    details('Try one improvement outside your live setup','<p>Suppose a reviewer passed a change because its tests were green. In Build a reusable skill, choose Review experiment. Keep a private copy of the <code>review-changes</code> example, add a failing case and compare before and after.</p>')+
     details('See five sample portable skills','<div class="f10tags">'+['git-conventions','plan-change','review-changes','check-citations','summarize-notes'].map(name=>'<code>'+name+'</code>').join('')+'</div><p>In this example each lives under <code>agentdots/skills/</code>. Check the existing procedure before creating another one.</p>')+
     details('Check current links yourself · read-only','<p>Run this sample in Python 3 to inspect three names across four client directories. Compare resolved paths locally. Keep private paths out of tickets.</p>'+code(auditScript)+button('auditcode','Copy Python','copy')+'<p>If your project documents a read-only health check, use it to verify the links. Investigate unexpected differences before changing anything.</p>'))
  }
@@ -293,6 +293,6 @@ for folder in (".codex/skills", ".agents/skills",
  }
  document.addEventListener('input',e=>{if(e.target.matches('input[data-f10-field],textarea[data-f10-field]'))onInput(e)})
  document.addEventListener('change',e=>{if(e.target.matches('select[data-f10-field]'))onInput(e)})
- return {page,config}
+ return {page,config,selectSkill(i){if(examples[i])data().scope=i}}
 })()
 

@@ -16,7 +16,7 @@ const basicsPages11=(()=>{
  const note=t=>'<p class="b11Note">'+t+'</p>'
  const packages=[
   ['fzf','core','E2','A fuzzy finder for lists of files or commands.'],
-  ['kubectl','devops','E3','A command-line tool for working with Kubernetes.']
+  ['kubectl','devops','E3','A command-line tool in the optional devops group.']
  ]
  const examples=packages.map(row=>row[0])
  const prompt='Use only the supplied excerpts. Explain whether lite includes fzf and kubectl by default. Cite both files. Stop before any edits or installs.'
@@ -231,7 +231,7 @@ Keep the practice folder outside your repositories. No installation is needed.
     ${wsControls(action('practice','Download practice files','download'))}
     ${snippet(trials.map(t=>sampleCommand+t[0]).join('\n'),'Try two matches and a missing name')}
     <p>The last command should stop with a nonzero exit. If it instead guesses a group, the script needs a stronger check.</p></details>`,
-   `<div class="b11Next">${icon('pencil',20)}<p>In the skill builder, choose <strong>Appdots only</strong> and write your own stopping rule.</p>${textbtn('Open skill builder','build:1','right')}</div>`)
+   `<div class="b11Next">${icon('pencil',20)}<p>If the same check is missed twice, save a redacted example. In the skill builder, choose <strong>Appdots only</strong> and write your own stopping rule.</p>${textbtn('Open skill builder','pSkill:1','right')}</div>`)
  }
  document.addEventListener('click',event=>{
   const el=event.target.closest('.b11 button[data-b11]')

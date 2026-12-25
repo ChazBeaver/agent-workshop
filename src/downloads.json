@@ -33,6 +33,9 @@
     "projects/study-notes.json": "starter-kits/review-desk/projects/study-notes.json",
     "reference.py": "starter-kits/review-desk/reference.py",
     "starter.py": "starter-kits/review-desk/starter.py",
+    "learning.py": "starter-kits/review-desk/learning.py",
+    "examples/lesson.json": "starter-kits/review-desk/examples/lesson.json",
+    "test_learning.py": "starter-kits/review-desk/test_learning.py",
     "team.py": "starter-kits/review-desk/team.py",
     "test_team.py": "starter-kits/review-desk/test_team.py"
   },

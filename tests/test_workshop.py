@@ -58,6 +58,14 @@ class PortablePage(unittest.TestCase):
         self.assertIn(builder.read("assets/fonts/OFL.txt").encode(), html)
         self.assertIn(builder.read("LICENSE").encode(), html)
 
+    def test_retired_example_stays_out_of_the_workshop(self):
+        retired = 'kar' + 'penter'
+        for folder in ('src', 'examples', 'starter-kits'):
+            for path in (ROOT / folder).rglob('*'):
+                if path.is_file() and not {'.local', '__pycache__'}.intersection(path.parts):
+                    self.assertNotIn(retired, path.read_text(encoding='utf-8').lower(), str(path))
+        self.assertNotIn(retired, builder.build().decode('utf-8').lower())
+
     def test_manifest_and_profiles(self):
         manifest = json.loads(builder.read("src/downloads.json"))
         desk = builder.payload(manifest["studentFiles"])
@@ -69,6 +77,7 @@ class PortablePage(unittest.TestCase):
             self.assertEqual(profile["repository"], "~/projects/" + name)
         self.assertEqual(projects["study-notes"]["git_provider"], "none")
         self.assertEqual(desk[".gitignore"], builder.read("starter-kits/review-desk/gitignore.txt"))
+        self.assertTrue({"/inbox/", "/lesson.json"}.issubset(desk[".gitignore"].splitlines()))
         starter = builder.payload(manifest["originals"])
         self.assertIn(".agents/skills/investigate-eks/SKILL.md", starter)
         self.assertEqual(sum(n.startswith(".codex/agents/") for n in starter), 5)

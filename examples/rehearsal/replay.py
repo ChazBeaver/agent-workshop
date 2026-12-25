@@ -36,14 +36,14 @@ def write_candidate(packet, candidate):
     if candidate == "A":
         return {"facts": "Four of six available [E1]. Insufficient CPU [E2].",
                 "impact": "Customer impact is unknown [E3]."}
-    return {"facts": "Karpenter failed.",
+    return {"facts": "Capacity provisioning failed.",
             "recovery": "Check checkout success rates and verify six available on the new revision."}
 
 
 def review(role, ticket, evidence, version):
     if role == "coverage" and "E4" not in evidence:
         return version, "REVISE", "Compare old and new CPU requests."
-    if role == "technical" and "Karpenter failed" in ticket["facts"]:
+    if role == "technical" and "Capacity provisioning failed" in ticket["facts"]:
         return version, "REVISE", "Unsupported autoscaler diagnosis."
     if role == "operations" and not ticket.get("recovery"):
         return version, "REVISE", "No measurable recovery criterion."

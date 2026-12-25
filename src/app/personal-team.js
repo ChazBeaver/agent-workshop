@@ -280,7 +280,7 @@ const teamWorkshop11=(()=>{
      ${s.ran?note(result,hits===2?'ok':'warn'):'<p class="t11fine">Choose a change to compare with the baseline. A ✓ means the decision matches the expected result.</p>'}
     </div></section>
     <div class="t11line t11bottom"><span>Illustrative results and costs · ${s.passed.length} / 7 cases solved</span>${button('export',icon('download',16)+'Save test pair','t11quiet')}</div>`+
-    more('Run a fair comparison on your own work','<p>Use a sanitized input and keep the answer key hidden. Give both versions the same model, time limit and total token budget. Repeat in fresh sessions and vary the order. Count missed issues and false alarms, then compare time and total cost. Try unseen examples before keeping the change.</p><p>For agentdots, see <code>evals/plan-review/scenarios.md</code> for “Green tests, wrong outcome” and “Untracked failure”. Save only a reviewed regression case. Keep run logs private.</p>')
+    more('Run a fair comparison on your own work','<p>Use a sanitized input and keep the answer key hidden. Give both versions the same model, time limit and total token budget. Repeat in fresh sessions and vary the order. Count missed issues and false alarms, then compare time and total cost. Try unseen examples before keeping the change.</p><p>Try <code>examples/TEAM-1.json</code> in the Python kit. A passing check can hide an unmet requirement. Save only a reviewed regression case. Keep run logs private.</p>')
  }
  function page(i){
   const s=init()

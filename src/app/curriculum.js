@@ -85,11 +85,23 @@ const chapters=[
  ['Skill engineering','pencil','Turn a repeated task into a procedure that you can test and export.',[lessons11[3],milestones10[1]]],
  ['Team engineering','tree','Choose the smallest useful team and give reviewers separate assignments.',[lessons11[4],lessons11[5],lessons11[6]]],
  ['Workflow design','lab','Let one controller handle different kinds of work across repositories.',[lessons11[8],milestones10[2]]],
+ ['Engineering memos','pencil','Decide how much planning a change needs. Agree on a testable outcome before splitting work.',[
+  ['core:12','Scope the request','Interview the owner, try a short path for a tiny change and approve a memo for APP-1.']
+ ]],
  ['Project management','tree','Build a Kanboard backlog and pick one ready appdots task.',[lessons11[9],milestones10[3]]],
  ['Python orchestration','code','Connect a card to a local brief. Write three functions and start a SQLite run.',[lessons11[10],milestones10[7]]],
  ['Software delivery','pencil','Follow a rejected change through revision, independent review and a human decision.',[milestones10[4]]],
- ['Evaluation engineering','lab','Test whether a new check catches the same mistake without rejecting good work.',[lessons11[7]]],
+ ['Evaluation engineering','lab','Test whether a new check catches the same mistake without rejecting good work.',[lessons11[7],
+  ['core:13','Test real behavior','Compare two reviewer rules. A critical mistake can block a release even with a high total score.']
+ ]],
  ['Reliable operation','clock','Limit work, recover from interruptions and rehearse a restore on a second machine.',[lessons11[11],milestones10[5]]],
+ ['Product experience','lab','Find out whether a reader can use the result without your help.',[
+  ['core:14','Watch a reader','Try two versions of the answer. Gather feedback, simplify and decide what to keep.']
+ ]],
+ ['Continuous learning','tree','Preserve the evidence. Change one part of the team and retest it.',[
+  ['core:15','Where lessons belong','Sort observations into history, work, notes, instructions, tools and regression tests.'],
+  ['core:16','Improve the team','Review a learning proposal, test a counterexample and record a human decision in a local ledger.']
+ ]],
  ['Personal capstone','check','Improve agentdots, deliver an appdots proposal and reuse your controller for Catalog and research.',[milestones10[8],milestones10[9],milestones10[10]]]
 ]
 const bridges=[
@@ -97,11 +109,14 @@ const bridges=[
  'Pick one repeated task from the audit. Give it a procedure and an example.',
  'Decide who should perform that procedure and who should check the result.',
  'Route more than one kind of work through your team.',
- 'Use one of your project profiles to organize a backlog.',
+ 'Turn one request into a testable goal before asking the planner to split it.',
+ 'Take the agreed scope to your board. Separate the outcome from the work needed to reach it.',
  'Take the ready card into a local Python run.',
  'Trace how the team handles a proposed change after a reviewer objects.',
  'Turn a rejected change into a repeatable test.',
  'Plan for a slow worker, a lost response or a machine failure.',
- 'Bring your working directory and your project profiles to the capstone.'
+ 'Once you can recover a run, check whether its result helps a new reader.',
+ 'Keep a short observation. Separate the work to do from the evidence behind it.',
+ 'Bring your decision, evaluation and reader observations to the capstone.'
 ]
 const labChapters=previousChapters

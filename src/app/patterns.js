@@ -89,8 +89,8 @@ function engGates(){
  engSource(1289,'21:29','Lesse describes persistent agents that surface decisions when blocked. Here the first scope decision, ticket publication and infrastructure changes each have their own boundary.')
 }
 const enLessons=[
- ['EKS','A draft blamed Karpenter after one scheduler event.','The event reads “Insufficient cpu.”',[
- ['Always blame Karpenter.',[false,false]],['Compare rollout requests and provisioning events before naming a cause.',[true,true]],['Always conclude the rollout caused it.',[false,false]]],1,
+ ['EKS','A draft blamed the provisioner after one scheduler event.','The event reads “Insufficient cpu.”',[
+ ['Always blame the provisioner.',[false,false]],['Compare rollout requests and provisioning events before naming a cause.',[true,true]],['Always conclude the rollout caused it.',[false,false]]],1,
  [['Only a scheduler event is available.','Record the symptom. Keep cause unknown.'],['Requests rose, and provisioning also failed.','Keep both hypotheses open. Check timing and node capacity.']]],
  ['Terraform','A renamed module produced a plan with many deletes.','The reviewer assumed all deletes were safe renames.',[
  ['Compare old and new addresses, identities and intended changes before classifying deletes.',[true,true]],['Treat every delete as intentional.',[false,false]],['Block every plan with any delete permanently.',[true,false]]],0,

@@ -3,7 +3,7 @@ const facts=[
 '14:06 UTC · Both new pods received FailedScheduling events. All three nodes reported insufficient CPU.',
 'Customer request metrics, node utilization and autoscaler decisions are unavailable.',
 '14:08 UTC · The CPU request changed from 250m to 1000m per pod in the new revision.']
-const seedTicket='Karpenter is broken. Checkout is down for all users. Restart Karpenter.'
+const seedTicket='Capacity provisioning is broken. Checkout is down for all users. Restart the provisioner.'
 const newTicket='Checkout rollout stalled in demo/shop at 14:05 UTC. Four of six replicas were available [E1]. Both new pods could not be scheduled because of insufficient CPU [E2]. The requested CPU per pod quadrupled [E4]. Compare requests against eligible node capacity and inspect scaling decisions. Customer impact and autoscaler health remain unknown [E3]. Check checkout success rates during the rollout. Verify all six replicas are available on the new revision and no new pods remain Pending.'
 const reviewers=[['Technical','E2 reports a scheduling failure. E3 leaves both customer impact and the autoscaler unverified. Remove those claims.'],['Gaps','E1 singles out new pods. Compare the old and new CPU requests before assuming a cluster fault.'],['Operations','Replace the restart instruction with a diagnostic next step. Include a measurable recovery condition.']]
 function observations(list){return list.map(n=>'<div class="evidence"><span class="tag">E'+(n+1)+'</span><div>'+facts[n]+'</div></div>').join('')}

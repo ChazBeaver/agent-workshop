@@ -51,7 +51,7 @@ function d10Plan(){
  const copy=p.step===0?'<p>Start with one goal. Ask the planner to return a proposal before you allow any writes.</p>':p.step===1?'<p><strong>Planner</strong> · “You want to trace the default profile from the package lists. I’ll draft five linked cards. Installation and profile edits are out of scope.”</p>':ready?'<p>#43 is Ready. Replay the same request to check for duplicates before moving on.</p>':'<p>Select a card. Only a small, testable task or bug with no open dependencies can enter Ready. Try the bug first.</p>'
  const build='<ol><li>Open a scratch Kanboard project. Use title prefixes for the four types. Each node is a Kanboard task.</li><li>Enter the five examples. Link each child to its parent and mark #45 as dependent on #43.</li><li>Keep the external reference stable. Save the board ID beside it in SQLite. Replay the same request and count the cards.</li></ol>'+
  snippet('Goal — '+d10Goal+'. First restate the scope. Propose one epic, user stories and testable tasks. Include bugs only with a reproduction. Give each card a reference, parent, acceptance criteria and dependencies. Stop before writing.','Planner prompt · adapt for your own project','file')
- return d10Top('Turn a goal into a backlog','Plan small pieces, check their dependencies and release one task to your team.','reset-plan')+flow+
+ return d10Top('Turn a goal into a backlog','Plan small pieces, check their dependencies and release one task to your team.','reset-plan')+memoHandoff()+flow+
  '<section class="card">'+goal+copy+(p.step?preview:intro)+(created?list:'')+d10Report(p)+controls+'</section>'+
  d10Detail('Build along · Make the same board by hand',build)+d10Detail('Under the hood · API requests for '+(created?'#':'draft ')+selected.id,d10PlanExample(selected))
 }
@@ -192,7 +192,7 @@ const d10Runbook=[
  'Capture the entire stopped Kanboard data volume, controller SQLite snapshots, attachments, configuration and any custom plugins. Store secrets separately and protect the backups as sensitive data.',
  'Record checksums. Encrypt before off-device transfer. Preserve the original files and an older good backup.',
  'On an isolated target, match software versions and restore into fresh local storage. Disable external writes, workers and timers.',
- 'Compare checksums, database integrity, cards, links, attachments and job history. Replay a completed job without side effects. Check for changes at the Git provider.',
+ 'Compare checksums, database integrity, cards, links, attachments, job history and recorded learning decisions. Replay a completed job without side effects. Check for changes at the Git provider.',
  'On mismatch or deadline, stop and use a known-good snapshot. Before cutover, resume the old host only if the target never wrote. After cutover, reconcile all newer writes first.',
  'With explicit approval, enable exactly one controller. Verify the next checkpoint and record how long recovery took.'
 ]

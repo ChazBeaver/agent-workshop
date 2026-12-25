@@ -6,6 +6,7 @@ function routeId(){
  return ({course:'lesson:'+state.lesson,workday:'dyTab:'+(state.workday?.tab||0),ws:'wsPage:'+ws.page,teams:'guide:'+state.studio})[state.view]||state.view
 }
 function isDone(id){
+ if(factoryPending(id)||id==='build:10'&&factoryMissing())return false
  const [kind,x]=id.split(':')
  if(kind==='lesson')return state.completed.includes(Number(x))
  if(kind==='wsPage')return ws.done.includes(Number(x))
@@ -72,6 +73,8 @@ function routeFooter(){
  if(id.startsWith('wsPage:')&&ws.grad&&id!=='wsPage:8'){
   return '<div class="routeFinish"><div class="rfGoal"><div class="eyebrow">EKS rehearsal · Part 2</div><h3>Check your incident team</h3><p>Return to the incident brief to run the scenarios and check your design.</p></div><div class="routeControls">'+btn('Return to part 2','wsPage:8','primary','tree')+textbtn('Switch to practice','wsSwitch:0')+'</div></div>'
  }
+ const need=factoryPending(id)
+ if(need)return '<div class="routeFinish" id="routeEnd"><div class="rfGoal"><div class="eyebrow">Before you continue</div><h3>'+need+'</h3></div><div class="routeControls">'+textbtn('Preview next step',after.action)+textbtn('Previous step',before.action)+'</div></div>'
  const pendingLocal=localPending(id)
  const pendingProject=id==='wsPage:8'||['build:8','build:9'].includes(id)
  const blocked=(id==='lab'||id==='cap'||pendingLocal||pendingProject)&&!done
@@ -83,7 +86,7 @@ function routeFooter(){
 }
 function routeProceed(){
  const id=routeId(),now=lookupStep(id),seq=currentSteps11(),then=seq[seq.indexOf(now)+1]
- if(!then||!now)return
+ if(!then||!now||factoryPending(id))return
  if(id.startsWith('wsPage:')&&ws.grad&&ws.page!==8){wsGo(8);return}
  if((['cap','lab','wsPage:8','build:8','build:9'].includes(id)||localPending(id))&&!isDone(id))return
  routeMark(id)
