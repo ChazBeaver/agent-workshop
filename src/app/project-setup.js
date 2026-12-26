@@ -228,7 +228,7 @@ for folder in (".codex/skills", ".agents/skills",
     `<div class="f10split"><div>${field('project','Project name',p.project,0,80,d.preset!==4)}
      ${select('workflow','Workflow',p.workflow,workflows,fixed)}${select('provider','Git provider',p.provider,providers,fixed)}
      ${select('rounds','Maximum review rounds',p.rounds,[1,2,3])}${field('checks','Verification · one check per line',p.checks,3,1000)}
-     <div class="f10small">Every round needs three independent reviews</div><div class="f10tags">${reviewers.map(r=>'<code>'+r+'</code>').join('')}</div>
+     <div class="f10small">This controller requires three independent reviews per round, even if your routing skill suggests a smaller team.</div><div class="f10tags">${reviewers.map(r=>'<code>'+r+'</code>').join('')}</div>
     </div><div id="f10configpreview">${previewConfig()}</div></div>`)+
    card('Connect the file to your kit',
     '<ol><li>In the Python chapter, unpack the kit in a scratch directory. Compare your export with any existing file of the same name under <code>projects/</code>.</li><li>Place the reviewed file there. Keep its filename equal to the project name plus <code>.json</code>. No credentials belong in this file.</li><li>Use that exact project name in the brief. The sample brief uses <code>appdots</code>. Change its goal, evidence and checks together for another project.</li></ol>'+

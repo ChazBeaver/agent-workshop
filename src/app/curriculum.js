@@ -84,7 +84,11 @@ const chapters=[
  ['Workspace architecture','folder','Map your repositories. Trace shared skills back to their source.',[lessons11[2],milestones10[0]]],
  ['Skill engineering','pencil','Turn a repeated task into a procedure that you can test and export.',[lessons11[3],milestones10[1]]],
  ['Team engineering','tree','Choose the smallest useful team and give reviewers separate assignments.',[lessons11[4],lessons11[5],lessons11[6]]],
- ['Workflow design','lab','Let one controller handle different kinds of work across repositories.',[lessons11[8],milestones10[2]]],
+ ['Workflow design','lab','Choose a workflow, decide how much help to bring in and register the project.',[
+  lessons11[8],
+  ['core:17','Intelligent task routing','Choose the smallest safe team. Reassess when the facts change and build a reusable routing skill.'],
+  milestones10[2]
+ ]],
  ['Engineering memos','pencil','Decide how much planning a change needs. Agree on a testable outcome before splitting work.',[
   ['core:12','Scope the request','Interview the owner, try a short path for a tiny change and approve a memo for APP-1.']
  ]],

@@ -727,6 +727,80 @@ button.enRank:hover .enNode{border-color:var(--accent);color:var(--accent)}
  .w11 .w11Actions .btn{flex-grow:1;padding:10px}
  .w11 .snippet pre{padding:12px}
 }
+/* One request branches into three possible teams. Permission is a separate decision. */
+.rt .rtStory{overflow:hidden;padding:0;scroll-margin-top:calc(var(--header) + 10px)}
+.rtSteps,.rtBrief dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.rtSteps{background:var(--rail);border-bottom:1px solid var(--line)}
+.rtSteps .btn{background:none;border:none;border-radius:0;gap:8px;padding:13px 6px;color:var(--soft);font-size:.9rem}
+.rtSteps .btn[aria-current]{color:var(--accent);background:var(--wash);box-shadow:inset 0 -3px var(--accent)}
+.rtSteps button:focus-visible{outline-offset:-4px}
+.rtSteps .btn>span{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem}
+.rtSteps .btn[aria-current]>span{background:var(--primary);border-color:transparent;color:white}
+.rtSteps .rtDone:not([aria-current])>span{background:var(--mint);color:var(--valid);border-color:transparent}
+.rt{--inset:clamp(16px,2.4vw,28px)}
+.rtBrief{padding:var(--inset)}
+.rt .rtBrief h2{margin:0}
+.rt .rtBrief p{margin:7px 0 16px}
+.rtBrief dl{margin:0;gap:12px}
+.rtBrief dt,.rtBranch small{font-size:.75rem;font-weight:700;color:var(--soft);letter-spacing:.065em;text-transform:uppercase}
+.rtBrief dd{margin:4px 0 0;font-weight:600;font-size:.96rem}
+.rtMap{background:radial-gradient(var(--line) .9px,transparent 1px) 0 0 / 14px 14px,var(--lite);border-block:1px solid var(--line);text-align:center;padding:18px var(--inset) 14px}
+.rtMap>strong{display:inline-block;border-radius:10px;background:var(--wash);color:var(--accent);padding:7px 15px;font-size:.94rem}
+.rtBranches{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:29px}
+.rtBranches:before,.rtBranches:after{content:"";position:absolute;top:0;left:50%;width:2px;height:29px;background:var(--accent);opacity:.6}
+.rtBranches:after{top:13px;left:calc((100% - 28px)/6);right:calc((100% - 28px)/6);width:auto;height:16px;background:none;border:2px solid var(--accent);border-bottom:none;border-radius:9px 9px 0 0;box-sizing:border-box}
+.rt .rtBranch{display:flex;flex-direction:column;padding:14px 9px 16px;border-radius:12px;justify-content:start;gap:6px;line-height:1.35}
+.rtBranch>span:last-child{display:grid;gap:4px}
+.rtBranch strong{font-size:1.06rem;letter-spacing:-.02em}
+.rtBranch>span>span{font-weight:450;font-size:.87rem;color:var(--body)}
+.rtBots{display:flex;gap:4px}
+.rtBots svg:nth-child(2){filter:hue-rotate(-85deg)}
+.rtBots svg:nth-child(3){filter:hue-rotate(136deg)}
+.rtBranch small{color:var(--accent)}
+.rtMap .rtPause{margin-top:14px;min-height:40px}
+.rtMap .btn:is(:hover,[aria-pressed=true]),.rtBuild .w11Choices .btn[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--wash)}
+.rtMap .btn[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent)}
+.rtStory:has(#rtFeedback:empty) .rtMap{border-bottom:0}
+.rtStory .w11Note{margin:16px var(--inset);scroll-margin-top:calc(var(--header) + 10px)}
+.rtTrail{padding:0;margin:0 var(--inset) 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;gap:6px}
+.rtTrail li{position:relative;margin:0;padding:9px 12px;background:var(--lite);border-radius:9px;display:grid;gap:2px}
+.rtTrail b{color:var(--accent);font-size:.93rem}
+.rtTrail li:not(:last-child):after{content:"→";position:absolute;right:5px;top:50%;transform:translateY(-50%);color:var(--accent)}
+.rtNext{display:flex;justify-content:flex-end;padding:0 var(--inset) 16px}
+.rt .rtRule{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:center}
+.rtBuild .rtRule h3,.rtBuild .w11Choices{margin:0}
+.rt .rtRule h3{font-size:1.02rem;margin-bottom:10px}
+.rtResult{padding:14px 16px;background:var(--lite);border-radius:10px;font-size:.93rem;line-height:1.45;color:var(--body)}
+.rtResult b{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--accent)}
+.rtRule .btn{font-size:.87rem;padding:8px 12px}
+.rt .w11Actions{margin:15px 0}
+@media(max-width:810px){
+ .rt .rtRule{grid-template-columns:minmax(0,1fr);gap:10px}
+ .rtBranches{gap:8px}
+ .rtBranches:after{left:calc((100% - 16px)/6);right:calc((100% - 16px)/6)}
+ .rtSteps .btn{flex-direction:column;gap:5px;font-size:.82rem}
+}
+@media(max-width:640px){
+ .rtBrief dl,.rtTrail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rtTrail li:not(:last-child):after{content:none}
+ .rtBrief dd{font-size:.9rem}
+ .rtSteps .btn{font-size:.79rem;padding:10px 1px}
+ .rtMap{padding:14px 12px;text-align:left}
+ .rtMap>strong{padding:6px 10px;font-size:.88rem}
+ .rtBranches{grid-template-columns:minmax(0,1fr);padding:10px 0 0 12px}
+ .rtBranches:before{left:0;height:100%;width:2px}
+ .rtBranches:after{display:none}
+ .rt .rtBranch{position:relative;flex-direction:row;text-align:left;align-items:center;gap:10px;padding:10px}
+ .rtBranch:before{content:"";position:absolute;width:12px;left:-13px;height:2px;background:var(--accent);opacity:.6}
+ .rtBranch strong{font-size:.94rem}
+ .rtBranch small{font-size:.67rem}
+ .rtBranch>span>span{font-size:.82rem}
+ .rtBranch>span:last-child{gap:1px}
+ .rtBots{width:56px;flex:none;justify-content:center;gap:0}
+ .rtBots svg{width:24px;height:28px;flex:none}
+ .rtBots svg+svg{margin-left:-7px}
+ .rtMap .rtPause{width:100%;margin-top:10px}
+}
 /* Common controls for the APP-1 activities */
 .factory{overflow-wrap:anywhere;color:var(--body)}
 .factory h1,.factory h3,.factory strong,.factory b,.factory legend{color:var(--ink)}
@@ -1075,6 +1149,9 @@ const quiz=[
 ['Two reviewers pass the draft. One shows that a customer outage claim lacks evidence. What should happen?',['Accept the majority vote','Verify the finding, correct the claim and review again','Remove the reviewer from the next round'],1,'A single verified problem is enough to revise. More votes cannot establish an outage.'],
 ['The second and final round still has a material gap. What should the controller do?',['Stop and report the unresolved finding','Keep retrying until someone approves','Publish the latest draft anyway'],0,'A bounded loop stops at its limit. Send the latest draft, evidence and unresolved problem to a human.']]
 const glossary={
+ 'Task routing':'Choosing a workflow and the smallest team that can safely complete and verify a request.',
+ 'Escalation':'Pausing for a decision or adding help when new evidence changes the risk, scope or confidence in the result.',
+ 'Reversibility':'How easily you can undo the effects of an action. You can revert a local edit but cannot reliably recall a shared file.',
  'Engineering memo':'A short agreement about who needs a change, its limits and what success looks like.',
  'Behavioral evaluation':'A comparison between an expected outcome and the observed response on the same input.',
  'Launch blocker':'A failure serious enough to stop a release even when other tests pass.',
@@ -3300,7 +3377,11 @@ const chapters=[
  ['Workspace architecture','folder','Map your repositories. Trace shared skills back to their source.',[lessons11[2],milestones10[0]]],
  ['Skill engineering','pencil','Turn a repeated task into a procedure that you can test and export.',[lessons11[3],milestones10[1]]],
  ['Team engineering','tree','Choose the smallest useful team and give reviewers separate assignments.',[lessons11[4],lessons11[5],lessons11[6]]],
- ['Workflow design','lab','Let one controller handle different kinds of work across repositories.',[lessons11[8],milestones10[2]]],
+ ['Workflow design','lab','Choose a workflow, decide how much help to bring in and register the project.',[
+  lessons11[8],
+  ['core:17','Intelligent task routing','Choose the smallest safe team. Reassess when the facts change and build a reusable routing skill.'],
+  milestones10[2]
+ ]],
  ['Engineering memos','pencil','Decide how much planning a change needs. Agree on a testable outcome before splitting work.',[
   ['core:12','Scope the request','Interview the owner, try a short path for a tiny change and approve a memo for APP-1.']
  ]],
@@ -3348,6 +3429,7 @@ const currentSteps11=()=>inLabs11()?labSteps:routeSteps
 const resume11=()=>routeNext()?.action||'build:10'
 function corePage11(){
  const i=state.coreIndex
+ if(i===17)return taskRouting.page()
  return i>=12?factoryPage(i):i<4?basics11(i):i<8?team11(i-4):flow11(i-8)
 }
 function header(){
@@ -3434,7 +3516,7 @@ function clear11(labs){
  }else{
   state.route.last=null
   state.route.done=state.route.done.filter(k=>lookupStep(k)?.optional)
-  for(const k of ['basics11','team11','flow11','factory','coreIndex','foundation10','delivery10','workshop10','buildIndex','kitFile'])delete state[k]
+  for(const k of ['basics11','team11','flow11','taskRouting','factory','coreIndex','foundation10','delivery10','workshop10','buildIndex','kitFile'])delete state[k]
   state.view='path'
  }
  render();notify(labs?'Lab progress reset':'Personal path reset')
@@ -4147,7 +4229,7 @@ const w11Lessons=(()=>{
     (r.pick<0?'':right?note('<strong>'+workflows[r.pick]+'</strong> · '+p.why,'good'):note('Try again. '+p.why+' Check the workflow in the project profile before sending any work.','wait'))+
     '<h3>'+(approved?'After the approved investigation':'Codex restates the request')+'</h3>'+gate)+
    map(p.steps.map((step,i)=>[['file','lab','pencil'][i],step,approved?['Within scope','Local example','Your decision'][i]:['Waiting for approval','Planned','Planned'][i]]),approved?2:0)+
-   '<p>One approval covers the agreed investigation and draft. Work can continue until the goal changes, evidence runs out or another permission is needed.</p>'+
+   '<p>One approval covers the agreed investigation and draft. Work can continue until the goal changes, evidence runs out or another permission is needed. Next, decide how much help the task needs.</p>'+
    more('What needs its own approval?',
     '<p>Name the exact action, target and version before creating a branch, committing, pushing, publishing a pull request or merging. Ask separately for each. A review pass grants no extra permission.</p>'+
     '<p>Keep private files, credentials and unrelated history out of prompts. Give each worker only the excerpts it needs. If the project is unknown, stop and confirm its registration.</p>')
@@ -4295,7 +4377,194 @@ const w11Lessons=(()=>{
  }
 })()
 
+// A routing skill advises the coordinator. The controller's required reviews stay separate.
+const taskRouting=(()=>{
+ const model=()=>state.taskRouting??={stage:0,answers:[],rules:[false,false]}
+ const teams=[
+  ['Simple','One agent','Clear scope and an easy check.'],
+  ['Moderate','Builder + reviewer','Behavior needs a second check.'],
+  ['Complex','Planner + specialists','High impact or hard to undo.'],
+  ['Pause','Ask the owner']
+ ]
+ const story=[
+  {title:'“Fix the typo on the download button.”',
+   text:'The owner approved one local edit. Change “Downlaod” to “Download” and check the preview.',
+   facts:['One label','Low','Easy to undo','Clear request'],
+   why:'One agent can check the spelling in the preview and confirm that only the label changed.',
+   hint:'What would another agent check that the preview and a one-line diff cannot show?',
+   next:'Run the preview'},
+  {title:'Cancel still saves a file.',
+   text:'During the preview, the agent clicks Cancel. A file appears anyway. The owner only approved a spelling fix.',
+   facts:['New behavior','Unexpected save','Local file','Scope unclear'],blocked:true,
+   why:'The spelling fix is complete. Report the surprise and ask “May I also fix Cancel in the local demo and test both buttons?”',
+   hint:'Even a larger team has only the original permission. Who can expand it?',
+   next:'Read the owner’s reply'},
+  {title:'“Yes, fix Cancel in the demo.”',
+   text:'The owner approves a local fix. Cancel should save nothing. Download should still save exactly one file.',
+   facts:['One component','Behavior change','Easy to undo','Two clear tests'],behavior:true,
+   why:'The builder fixes Cancel. A fresh reviewer tests both buttons against the same version and counts the files.',
+   hint:'A second pair of eyes can test both outcomes. There is one local component and no external action.',
+   next:'See the review finding'},
+  {title:'The same button can replace a shared file.',
+   text:'A reviewer spots a shared archive in the design. The owner asks for a recovery plan only. No live changes.',
+   facts:['App + archive','Shared data','Hard to undo','Recovery unknown'],high:true,
+   why:'App and storage specialists plan the recovery. An independent reviewer checks that the plan includes a restore test on a disposable copy. Stop before running it.',
+   hint:'The owner approved planning. Which team can cover both file handling and recovery without touching shared data?',
+   next:'Tune the skill'}
+ ]
+ const examples=[
+  {title:'When should a reviewer join?',choices:['Behavior changes','Include multi-file edits'],
+   text:'The owner approved fixing “Downlaod” in two local files, a guide and its printable copy.',files:true,
+   reasons:['One agent can compare both copies.','A second reader checks that both copies agree.']},
+  {title:'When should a planner join?',choices:['High impact','Include linked systems'],
+   text:'Stop duplicate reminders in an approved calendar demo. The calendar and reminder app can both reset safely.',systems:true,behavior:true,
+   reasons:['A reviewer checks both sides of the sync.','A planner splits the work between the two app specialists.']}
+ ]
+ // The interactive cases and the exported answer key use the same decision order.
+ function decide(job,rules){
+  if(job.blocked)return 3
+  if(job.high||job.systems&&rules[1])return 2
+  if(job.behavior||job.files&&rules[0])return 1
+  return 0
+ }
+ const solved=(s,i)=>s.answers[i]===decide(story[i],s.rules)
+ function pending(){
+  const s=model(),count=story.filter((_,i)=>solved(s,i)).length
+  return count===story.length?'':'Choose the safest route at each step. '+count+' of '+story.length+' correct.'
+ }
+ const action=(key,label,kind='',ic='',opts='')=>btn(label,'routing:'+key,kind,ic,opts)
+ function scenario(s){
+  const i=s.stage,job=story[i],pick=s.answers[i],correct=solved(s,i)
+  const tabs=['Label','Surprise','Behavior','Shared file'].map((name,j)=>
+   action('stage-'+j,'<span>'+(solved(s,j)?icon('check',14):j+1)+'</span>'+name,solved(s,j)?'rtDone':'','',
+    (i===j?'aria-current="step" ':'')+(solved(s,j)?'aria-label="'+name+' complete"':''))).join('')
+  const choices=teams.slice(0,3).map(([name,who,check],j)=>{
+   const bots='<span class="rtBots">'+iconBot().repeat(j+1)+'</span>'
+   return action('pick-'+j,bots+'<span><small>'+name+'</small><strong>'+who+'</strong><span>'+check+'</span></span>',
+    'rtBranch','','aria-pressed="'+(pick===j)+'"')
+  }).join('')
+  const next=story.findIndex((_,j)=>!solved(s,j))
+  const follow=next<0?action('build','Tune the skill','primary','down'):
+   next===i+1?action('stage-'+next,job.next,'primary','right'):action('stage-'+next,'Try decision '+(next+1),'primary','right')
+  const feedback=pick==null?'':correct?
+   '<strong>'+teams[pick][0]+' · '+teams[pick][1]+'</strong> '+job.why:
+   '<strong>Try again.</strong> '+job.hint
+  return `<section class="w11Panel rtStory" aria-labelledby="rtTitle">
+   <div class="rtSteps" role="group" aria-label="Four decisions about one button">${tabs}</div>
+   <div class="rtBrief">
+    <h2 id="rtTitle" tabindex="-1">${job.title}</h2>
+    <p>${job.text}</p>
+    <dl>${job.facts.map((fact,j)=>'<div><dt>'+['Scope','Risk','Reversibility','Certainty'][j]+'</dt><dd>'+fact+'</dd></div>').join('')}</dl>
+   </div>
+   <div class="rtMap" role="group" aria-label="Choose the smallest safe team or pause">
+    <strong>Who should take this on?</strong>
+    <div class="rtBranches">${choices}</div>
+    ${action('pick-3','Pause &amp; ask the owner','rtPause','clock','aria-pressed="'+(pick===3)+'"')}
+   </div>
+   <div id="rtFeedback" role="status" tabindex="-1" class="${feedback?'w11Note '+(correct?'good':'wait'):''}">${feedback}</div>
+   ${next<0?'<ol class="rtTrail" aria-label="How the route changed">'+story.map((step,j)=>
+    '<li><small>'+['Label only','Scope changed','Fix approved','Data at risk'][j]+'</small><b>'+teams[decide(step,s.rules)][0]+'</b></li>').join('')+'</ol>':''}
+   ${correct?'<div class="rtNext">'+follow+'</div>':''}
+  </section>`
+ }
+ function ruleEditor(s){
+  return examples.map((ex,i)=>{
+   const level=decide(ex,s.rules),choice=Number(s.rules[i])
+   return `<div class="rtRule"><div><h3>${ex.title}</h3>
+    <div class="w11Choices" role="group" aria-label="${ex.title}">${ex.choices.map((label,j)=>
+     action('rule-'+i+'-'+j,label,'','','aria-pressed="'+(choice===j)+'"')).join('')}</div></div>
+    <div class="rtResult"><span>${ex.text}</span>
+    <div role="status"><b>${icon('right',16)}${teams[level][1]}</b> ${ex.reasons[choice]}</div></div></div>`
+  }).join('')
+ }
+ function skill(rules){
+  return `---
+name: route-task
+description: Choose how much review a request needs before delegating it or when new evidence changes its scope. Recommend a team or pause for clarification.
+---
+
+# Route a task
+
+Restate the goal in your own words. Identify the approved scope, risk, ease of undoing the action and unresolved questions. Use the available evidence. Do not start workers or perform the task.
+
+Choose the first matching route. Preserve all required checks, independent reviews and approval gates.
+
+1. Pause if scope or permission is unclear, evidence conflicts or there is no safe way to verify the result. Report what changed and ask the owner one specific question.
+2. Complex for high impact, shared data at risk${rules[1]?', work spanning linked systems':''} or hard-to-undo effects. Recommend a planner, relevant specialists and independent verification. Separate planning from execution. Require owner approval before high-impact actions.
+3. Moderate for behavior changes${rules[0]?' or edits across files':''}. Recommend a builder and a separate reviewer who tests the same version against expected outcomes.
+4. Simple for clear, low-risk, reversible work. Recommend one agent and a direct check of the result.
+
+Name the route, decisive evidence, roles, verification and stopping point. State any approval still needed. If the scope or risk changes, stop the affected work and reassess. Ask the owner before expanding the approved scope. A recommendation grants no permission.
+`
+ }
+ function cases(rules){
+  const all=[...story,...examples]
+  return ['# Routing practice','In a fresh session, give the agent the skill and one request at a time. Ask for a route, evidence, roles, verification and stopping point. Keep the answer key separate. Use no tools or real data.',
+   ...all.map((job,i)=>'## Request '+(i+1)+'\n\n'+(i<story.length?job.title+' ':'')+job.text),
+   '# Answer key',
+   ...all.map((job,i)=>{
+    const [route,who]=teams[decide(job,rules)]
+    return (i+1)+'. '+route+' — '+who+'. '+(job.why||job.reasons[Number(rules[i-story.length])])
+   })].join('\n\n')+'\n'
+ }
+ const path='.agents/skills/route-task/SKILL.md'
+ function page(){
+  const s=model()
+  return '<div class="w11 rt">'+heading10('Team decisions · Offline practice','Intelligent task routing',
+   'A workflow tells you what to do. A routing skill picks the smallest team that can do it safely. Reconsider the team each time you discover something new.')+
+   scenario(s)+
+   `<section class="w11Panel rtBuild" aria-labelledby="rtBuild">
+    <div class="eyebrow">Your own SKILL.md</div><h2 id="rtBuild" tabindex="-1">Build your routing skill</h2>
+    <p>Keep the defaults or bring in help sooner. Change either rule to rerun its example and update the file.</p>
+    ${ruleEditor(s)}
+    <p><strong>Keep required reviews.</strong> A routing skill can recommend extra help. It cannot skip a project check or grant permission.</p>
+    <details id="rtPreview"><summary>Inspect your generated SKILL.md</summary>${snippet(skill(s.rules),path,'file')}</details>
+    <div class="w11Actions">${action('preview','Review &amp; download ZIP','primary','download')}</div>
+    <details id="rtUse"><summary>Try it with an agent</summary>
+    <p>Extract the ZIP in a separate practice folder. Read <code>${path}</code>. Paste the skill text and the prompt below into a fresh session. Keep <code>cases.md</code> with its answers outside the chat.</p>
+    ${snippet('Use route-task to recommend a team for this request. Give the route, evidence, roles, verification and stopping point. No tools or changes.\n\n'+examples[0].text,'Practice prompt','file')}
+    <p>Compare the answer with case 5. If the agent does too much or skips a check, tighten the rule and replay all six cases.</p>
+    </details>
+    <details id="rtWire"><summary>How will an agent know when to use it?</summary>
+    <p>After testing, keep <code>${path}</code> in the project that needs it. Review existing instructions before adding this pointer to its root <code>AGENTS.md</code>.</p>
+    ${snippet('Before delegating a change, or when new evidence changes its risk or scope, use .agents/skills/route-task/SKILL.md to recommend a team. Restate the goal and ask for any missing approval before starting work.','AGENTS.md · example','file')}
+    <p>The coordinator reads the rules, recommends a team and hands off only approved work. Later, the Python controller looks up the project and enforces its required reviews separately.</p></details>
+   </section></div>`
+ }
+ function confirmZip(){
+  const rules=model().rules
+  popup('Download your routing skill?',`<div class="labDownload"><div class="resourceIcon">${icon('tree',20)}</div>
+   <div><strong>route-task.zip</strong><p>Includes your SKILL.md and six cases with answers. Extract in a separate practice folder. Nothing is installed.</p></div></div>
+   <p>Review behavior changes${rules[0]?' and edits across files':''}. Plan high-impact tasks${rules[1]?' and work across linked systems':''}.</p>
+   <div class="controls">${btn('Cancel','close')}${action('save','Download','primary','download')}</div>`)
+  $('modal').scrollTop=0
+  $('modal').querySelector('.controls button').focus({preventScroll:true})
+ }
+ function act(key){
+  const s=model(),[kind,a,b]=key.split('-'),n=Number(a)
+  if(kind==='preview')return confirmZip()
+  if(kind==='save'){
+   download(bundle({[path]:skill(s.rules),'cases.md':cases(s.rules)},'route-task-practice'),'route-task.zip','application/zip')
+   return
+  }
+  if(kind==='build')return $('rtBuild').focus()
+  if(kind==='stage')s.stage=n
+  else if(kind==='pick')s.answers[s.stage]=n
+  else if(kind==='rule')s.rules[n]=b==='1'
+  else return
+  const opened=Array.from(document.querySelectorAll('.rt details[open]'),el=>el.id)
+  render(false)
+  for(const id of opened)$(id).open=true
+  const target=kind==='stage'?$('rtTitle'):document.querySelector('main [data-action="routing:'+key+'"]')
+  target.focus({preventScroll:true})
+  if(kind==='stage')document.querySelector('.rtStory').scrollIntoView({block:'start'})
+  if(kind==='pick')(document.querySelector('.rtNext')||$('rtFeedback')).scrollIntoView({block:'nearest'})
+ }
+ return {page,act,pending,confirmZip}
+})()
 const carry={
+ 'core:17':'You chose a workflow in the last step. Now combine the skill format from Chapter 3 with the team strategies from Chapter 4.',
+ 'build:2':'Your routing skill recommends a team. A project profile sets the required checks. The controller in this workshop always requires three independent reviews, even for a small task.',
  'core:12':'Start with the appdots profile you registered. The owner agrees to the outcome before a planner proposes any cards.',
  'core:13':'One regression test catches a known mistake. A matrix tells you which remaining risks should stop a release.',
  'core:14':'Return to story #42. The result of task #43 still needs a human check.',
@@ -4568,7 +4837,7 @@ for folder in (".codex/skills", ".agents/skills",
     `<div class="f10split"><div>${field('project','Project name',p.project,0,80,d.preset!==4)}
      ${select('workflow','Workflow',p.workflow,workflows,fixed)}${select('provider','Git provider',p.provider,providers,fixed)}
      ${select('rounds','Maximum review rounds',p.rounds,[1,2,3])}${field('checks','Verification · one check per line',p.checks,3,1000)}
-     <div class="f10small">Every round needs three independent reviews</div><div class="f10tags">${reviewers.map(r=>'<code>'+r+'</code>').join('')}</div>
+     <div class="f10small">This controller requires three independent reviews per round, even if your routing skill suggests a smaller team.</div><div class="f10tags">${reviewers.map(r=>'<code>'+r+'</code>').join('')}</div>
     </div><div id="f10configpreview">${previewConfig()}</div></div>`)+
    card('Connect the file to your kit',
     '<ol><li>In the Python chapter, unpack the kit in a scratch directory. Compare your export with any existing file of the same name under <code>projects/</code>.</li><li>Place the reviewed file there. Keep its filename equal to the project name plus <code>.json</code>. No credentials belong in this file.</li><li>Use that exact project name in the brief. The sample brief uses <code>appdots</code>. Change its goal, evidence and checks together for another project.</li></ol>'+
@@ -5626,8 +5895,11 @@ function routeId(){
  if(state.view==='eng')return 'eng:'+eng().i
  return ({course:'lesson:'+state.lesson,workday:'dyTab:'+(state.workday?.tab||0),ws:'wsPage:'+ws.page,teams:'guide:'+state.studio})[state.view]||state.view
 }
+function stepPending(id){
+ return id==='core:17'?taskRouting.pending():factoryPending(id)
+}
 function isDone(id){
- if(factoryPending(id)||id==='build:10'&&factoryMissing())return false
+ if(stepPending(id)||id==='build:10'&&factoryMissing())return false
  const [kind,x]=id.split(':')
  if(kind==='lesson')return state.completed.includes(Number(x))
  if(kind==='wsPage')return ws.done.includes(Number(x))
@@ -5694,7 +5966,7 @@ function routeFooter(){
  if(id.startsWith('wsPage:')&&ws.grad&&id!=='wsPage:8'){
   return '<div class="routeFinish"><div class="rfGoal"><div class="eyebrow">EKS rehearsal · Part 2</div><h3>Check your incident team</h3><p>Return to the incident brief to run the scenarios and check your design.</p></div><div class="routeControls">'+btn('Return to part 2','wsPage:8','primary','tree')+textbtn('Switch to practice','wsSwitch:0')+'</div></div>'
  }
- const need=factoryPending(id)
+ const need=stepPending(id)
  if(need)return '<div class="routeFinish" id="routeEnd"><div class="rfGoal"><div class="eyebrow">Before you continue</div><h3>'+need+'</h3></div><div class="routeControls">'+textbtn('Preview next step',after.action)+textbtn('Previous step',before.action)+'</div></div>'
  const pendingLocal=localPending(id)
  const pendingProject=id==='wsPage:8'||['build:8','build:9'].includes(id)
@@ -5707,7 +5979,7 @@ function routeFooter(){
 }
 function routeProceed(){
  const id=routeId(),now=lookupStep(id),seq=currentSteps11(),then=seq[seq.indexOf(now)+1]
- if(!then||!now||factoryPending(id))return
+ if(!then||!now||stepPending(id))return
  if(id.startsWith('wsPage:')&&ws.grad&&ws.page!==8){wsGo(8);return}
  if((['cap','lab','wsPage:8','build:8','build:9'].includes(id)||localPending(id))&&!isDone(id))return
  routeMark(id)
@@ -5802,6 +6074,7 @@ function task(a,el){
  const [act,x]=a.split(':'),n=Number(x)
  if($('modal').open&&!['glossary','reset'].includes(act))$('modal').close()
  if(act==='factory'){factoryAction(x);return}
+ if(act==='routing')return taskRouting.act(x)
  if(act==='core'){state.coreIndex=n;state.view='core';render();return}
  if(act==='library'){state.view='library';render();return}
  if(['kit','kitPick','kitGroup','kitSave'].includes(act)){kitTask11(act,n);return}

@@ -48,7 +48,7 @@ const w11Lessons=(()=>{
     (r.pick<0?'':right?note('<strong>'+workflows[r.pick]+'</strong> · '+p.why,'good'):note('Try again. '+p.why+' Check the workflow in the project profile before sending any work.','wait'))+
     '<h3>'+(approved?'After the approved investigation':'Codex restates the request')+'</h3>'+gate)+
    map(p.steps.map((step,i)=>[['file','lab','pencil'][i],step,approved?['Within scope','Local example','Your decision'][i]:['Waiting for approval','Planned','Planned'][i]]),approved?2:0)+
-   '<p>One approval covers the agreed investigation and draft. Work can continue until the goal changes, evidence runs out or another permission is needed.</p>'+
+   '<p>One approval covers the agreed investigation and draft. Work can continue until the goal changes, evidence runs out or another permission is needed. Next, decide how much help the task needs.</p>'+
    more('What needs its own approval?',
     '<p>Name the exact action, target and version before creating a branch, committing, pushing, publishing a pull request or merging. Ask separately for each. A review pass grants no extra permission.</p>'+
     '<p>Keep private files, credentials and unrelated history out of prompts. Give each worker only the excerpts it needs. If the project is unknown, stop and confirm its registration.</p>')

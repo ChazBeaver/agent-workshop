@@ -10,6 +10,7 @@ const currentSteps11=()=>inLabs11()?labSteps:routeSteps
 const resume11=()=>routeNext()?.action||'build:10'
 function corePage11(){
  const i=state.coreIndex
+ if(i===17)return taskRouting.page()
  return i>=12?factoryPage(i):i<4?basics11(i):i<8?team11(i-4):flow11(i-8)
 }
 function header(){
@@ -96,7 +97,7 @@ function clear11(labs){
  }else{
   state.route.last=null
   state.route.done=state.route.done.filter(k=>lookupStep(k)?.optional)
-  for(const k of ['basics11','team11','flow11','factory','coreIndex','foundation10','delivery10','workshop10','buildIndex','kitFile'])delete state[k]
+  for(const k of ['basics11','team11','flow11','taskRouting','factory','coreIndex','foundation10','delivery10','workshop10','buildIndex','kitFile'])delete state[k]
   state.view='path'
  }
  render();notify(labs?'Lab progress reset':'Personal path reset')

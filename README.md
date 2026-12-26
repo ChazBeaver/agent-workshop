@@ -16,12 +16,16 @@ Request → Scope → Draft ├── Requirements review ┼→ Check results �
 
 | In the workshop | What you can try |
 | --- | --- |
-| **Learning path** | Follow 28 steps in 14 chapters. Take one request from a short memo through a reviewed change, a reader test and a decision about what to improve. |
+| **Learning path** | Follow 29 steps in 14 chapters. Take one request from a short memo through a reviewed change, a reader test and a decision about what to improve. |
 | **Team map** | Inspect each handoff and compare four project workflows. |
 | **Project files** | Read the examples, download the Python kit and build your own SQLite review desk. |
 | **Optional labs** | Explore 44 activities, including workplace tasks, team design and fictional incident investigations. |
 
 `agentdots`, `appdots`, `catalog` and `study-notes` are sample projects. The workshop supplies the evidence. You can complete the browser activities without other repositories, an AI account or cloud access.
+
+### Choose how much help a task needs
+
+In **Chapter 5 → Intelligent task routing**, follow a download button from a spelling fix to a question about shared files. Choose when to work solo, involve an independent reviewer, plan with specialists or pause for the owner. Tune two rules and export `route-task.zip` to test your skill in a separate practice folder. The skill recommends a team. The Python controller still requires all three reviews.
 
 ### Try the Python kit
 

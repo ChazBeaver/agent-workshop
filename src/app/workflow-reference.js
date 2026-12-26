@@ -1,4 +1,6 @@
 const carry={
+ 'core:17':'You chose a workflow in the last step. Now combine the skill format from Chapter 3 with the team strategies from Chapter 4.',
+ 'build:2':'Your routing skill recommends a team. A project profile sets the required checks. The controller in this workshop always requires three independent reviews, even for a small task.',
  'core:12':'Start with the appdots profile you registered. The owner agrees to the outcome before a planner proposes any cards.',
  'core:13':'One regression test catches a known mistake. A matrix tells you which remaining risks should stop a release.',
  'core:14':'Return to story #42. The result of task #43 still needs a human check.',

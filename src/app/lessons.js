@@ -18,6 +18,9 @@ const quiz=[
 ['Two reviewers pass the draft. One shows that a customer outage claim lacks evidence. What should happen?',['Accept the majority vote','Verify the finding, correct the claim and review again','Remove the reviewer from the next round'],1,'A single verified problem is enough to revise. More votes cannot establish an outage.'],
 ['The second and final round still has a material gap. What should the controller do?',['Stop and report the unresolved finding','Keep retrying until someone approves','Publish the latest draft anyway'],0,'A bounded loop stops at its limit. Send the latest draft, evidence and unresolved problem to a human.']]
 const glossary={
+ 'Task routing':'Choosing a workflow and the smallest team that can safely complete and verify a request.',
+ 'Escalation':'Pausing for a decision or adding help when new evidence changes the risk, scope or confidence in the result.',
+ 'Reversibility':'How easily you can undo the effects of an action. You can revert a local edit but cannot reliably recall a shared file.',
  'Engineering memo':'A short agreement about who needs a change, its limits and what success looks like.',
  'Behavioral evaluation':'A comparison between an expected outcome and the observed response on the same input.',
  'Launch blocker':'A failure serious enough to stop a release even when other tests pass.',
